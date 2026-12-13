@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Little Kids Learning World</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 50%, #C8E6C9 100%); min-height: 100vh; padding: 14px; color: #333; }
+        .header { background: linear-gradient(135deg, #FF6F00, #FFCA28); border-radius: 25px; padding: 15px; text-align: center; box-shadow: 0 6px 12px rgba(0,0,0,0.15); border: 4px solid #FFF; margin-bottom: 14px; }
+        .header h1 { font-size: 1.4rem; color: #FFF; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .header p { font-size: 0.9rem; color: #FFF8E1; margin-top: 4px; font-weight: bold; }
+        .lang-section { background: #FFF; border-radius: 20px; padding: 10px; margin-bottom: 14px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+        .lang-title { font-size: 0.9rem; font-weight: bold; color: #0277BD; margin-bottom: 8px; }
+        .lang-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .lang-btn { background: #E1F5FE; border: 2px solid #03A9F4; border-radius: 14px; padding: 9px 2px; font-size: 0.88rem; font-weight: bold; color: #01579B; cursor: pointer; }
+        .lang-btn.active { background: #0288D1; color: #FFF; }
+        .speech-banner { background: #FFF9C4; border: 3px dashed #FBC02D; border-radius: 18px; padding: 10px; text-align: center; margin-bottom: 14px; font-size: 1.1rem; font-weight: bold; color: #E65100; min-height: 50px; display: flex; align-items: center; justify-content: center; }
+        .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding-bottom: 20px; }
+        .card { border-radius: 22px; padding: 14px 8px; text-align: center; color: #FFF; border: 3px solid #FFF; box-shadow: 0 5px 10px rgba(0,0,0,0.15); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 125px; }
+        .card:active { transform: scale(0.94); }
+        .card-icon { font-size: 2.7rem; margin-bottom: 6px; }
+        .card-title { font-size: 0.98rem; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); line-height: 1.25; }
+        .c1 { background: #E53935; } .c2 { background: #FB8C00; } .c3 { background: #43A047; } .c4 { background: #00897B; }
+        .c5 { background: #1E88E5; } .c6 { background: #5E35B1; } .c7 { background: #D81B60; } .c8 { background: #8E24AA; }
+        .c9 { background: #00ACC1; } .c10 { background: #F4511E; } .c11 { background: #3949AB; } .c12 { background: #7CB342; }
+        .c13 { background: #039BE5; } .c14 { background: #C0CA33; color: #222; } .c15 { background: #6D4C41; } .c16 { background: #546E7A; }
+        .c17 { background: #FF6F00; } .c18 { background: #AD1457; } .c19 { background: #2E7D32; }
+        .c20 { background: #D50000; grid-column: span 2; min-height: 95px; flex-direction: row; gap: 14px; }
+        #lessonView { display: none; }
+        .top-bar { display: flex; align-items: center; justify-content: space-between; background: #0288D1; color: #FFF; padding: 10px 14px; border-radius: 18px; border: 3px solid #FFF; margin-bottom: 12px; }
+        .back-btn { background: #FFCA28; color: #333; border: 2px solid #FFF; border-radius: 12px; padding: 7px 12px; font-size: 0.95rem; font-weight: bold; cursor: pointer; }
+        .lesson-heading { font-size: 1.05rem; font-weight: bold; text-align: right; }
+        .items-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; padding-bottom: 25px; }
+        .num-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .story-grid { grid-template-columns: 1fr; gap: 14px; }
+        .item-box { background: #FFF; border-radius: 18px; padding: 12px 8px; text-align: center; border: 3px solid #4FC3F7; cursor: pointer; }
+        .item-box:active { transform: scale(0.93); background: #FFF9C4; }
+        .item-big { font-size: 2.1rem; font-weight: bold; color: #D84315; }
+        .item-emoji { font-size: 2.6rem; margin: 4px 0; }
+        .item-word { font-size: 0.95rem; font-weight: bold; color: #1B5E20; }
+        .num-box { padding: 12px 4px; background: #FFF8E1; border-color: #FFB300; }
+        .num-val { font-size: 1.5rem; font-weight: bold; color: #6A1B9A; }
+        .story-card { background: #FFF; border-radius: 20px; padding: 16px; border: 3px solid #FF9800; text-align: left; cursor: pointer; }
+        .story-card:active { background: #FFF3E0; }
+        .story-title { font-size: 1.15rem; font-weight: bold; color: #D84315; margin-bottom: 6px; }
+        .story-text { font-size: 1rem; line-height: 1.5; color: #333; }
+        .fairy-stage { background: linear-gradient(135deg, #FCE4EC, #F3E5F5); border: 3px solid #EC407A; border-radius: 22px; padding: 14px; text-align: center; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(236,64,122,0.2); }
+        .fairy-doll { font-size: 4.2rem; display: inline-block; animation: fairyFloat 2.2s ease-in-out infinite; }
+        .fairy-doll.talking { animation: fairyTalk 0.45s ease-in-out infinite alternate; }
+        .fairy-label { font-size: 1rem; font-weight: bold; color: #AD1457; margin-top: 6px; }
+        @keyframes fairyFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+        @keyframes fairyTalk { 0% { transform: scale(1) rotate(-4deg); } 100% { transform: scale(1.12) rotate(4deg); } }
+        .quiz-card { background: #FFF; border-radius: 22px; padding: 18px; text-align: center; border: 4px solid #FF9800; }
+        .quiz-q { font-size: 1.25rem; font-weight: bold; color: #01579B; margin-bottom: 14px; }
+        .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .quiz-opt { background: #E1F5FE; border: 3px solid #0288D1; border-radius: 18px; padding: 15px 8px; font-size: 2.6rem; cursor: pointer; }
+        .quiz-opt-text { font-size: 0.95rem; font-weight: bold; color: #333; margin-top: 4px; }
+        .quiz-score { font-size: 1.1rem; font-weight: bold; color: #2E7D32; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div id="homeView">
+        <div class="header" onclick="speakWelcome()">
+            <h1>🌈 Little Kids Learning World 🎈</h1>
+            <p id="subTitle">आओ खेल-खेल में सीखें!</p>
+        </div>
+        <div class="lang-section">
+            <div class="lang-title" id="langPrompt">अपनी भाषा चुनें / Select Language:</div>
+            <div class="lang-buttons">
+                <button class="lang-btn active" onclick="setLanguage('hi-IN', this)">हिंदी</button>
+                <button class="lang-btn" onclick="setLanguage('en-IN', this)">English</button>
+                <button class="lang-btn" onclick="setLanguage('gu-IN', this)">ગુજરાતી</button>
+                <button class="lang-btn" onclick="setLanguage('bn-IN', this)">বাংলা</button>
+            </div>
+        </div>
+        <div class="speech-banner" id="homeSpeech">🔊 किसी भी कार्ड को दबाएं और सीखें!</div>
+        <div class="menu-grid">
+            <div class="card c1" onclick="openLesson('vowels')"><div class="card-icon">🅰️</div><div class="card-title" id="t-vowels">स्वर (Vowels)</div></div>
+            <div class="card c2" onclick="openLesson('consonants')"><div class="card-icon">🔤</div><div class="card-title" id="t-consonants">व्यंजन (Consonants)</div></div>
+            <div class="card c3" onclick="openLesson('numbers')"><div class="card-icon">🔢</div><div class="card-title" id="t-numbers">गिनती 1 से 100</div></div>
+            <div class="card c4" onclick="openLesson('placevalue')"><div class="card-icon">💯</div><div class="card-title" id="t-placevalue">इकाई, दहाई, सैकड़ा</div></div>
+            <div class="card c5" onclick="openLesson('tables')"><div class="card-icon">✖️</div><div class="card-title" id="t-tables">पहाड़े 1 से 10</div></div>
+            <div class="card c6" onclick="openLesson('vandana')"><div class="card-icon">🙏</div><div class="card-title" id="t-vandana">प्रातः वंदना</div></div>
+            <div class="card c7" onclick="openLesson('stories')"><div class="card-icon">📖</div><div class="card-title" id="t-stories">दादी-नानी की कहानियाँ</div></div>
+            <div class="card c8" onclick="openLesson('poems')"><div class="card-icon">🎵</div><div class="card-title" id="t-poems">बाल कविताएँ (Poems)</div></div>
+            <div class="card c9" onclick="openLesson('relations')"><div class="card-icon">👨‍👩‍👧‍👦</div><div class="card-title" id="t-relations">रिश्तेदारों के नाम</div></div>
+            <div class="card c10" onclick="openLesson('domestic')"><div class="card-icon">🐄</div><div class="card-title" id="t-domestic">पालतू जानवर</div></div>
+            <div class="card c11" onclick="openLesson('wild')"><div class="card-icon">🦁</div><div class="card-title" id="t-wild">जंगली जानवर</div></div>
+            <div class="card c12" onclick="openLesson('birds')"><div class="card-icon">🦚</div><div class="card-title" id="t-birds">पक्षियों के नाम</div></div>
+            <div class="card c13" onclick="openLesson('fruits')"><div class="card-icon">🍎</div><div class="card-title" id="t-fruits">फल और सब्जियाँ</div></div>
+            <div class="card c14" onclick="openLesson('colors')"><div class="card-icon">🎨</div><div class="card-title" id="t-colors">रंग और आकार</div></div>
+            <div class="card c15" onclick="openLesson('days')"><div class="card-icon">📅</div><div class="card-title" id="t-days">सप्ताह के दिन</div></div>
+            <div class="card c16" onclick="openLesson('months')"><div class="card-icon">🗓️</div><div class="card-title" id="t-months">महीनों के नाम</div></div>
+            <div class="card c17" onclick="openLesson('body')"><div class="card-icon">👀</div><div class="card-title" id="t-body">शरीर के अंग</div></div>
+            <div class="card c18" onclick="openLesson('vehicles')"><div class="card-icon">🚂</div><div class="card-title" id="t-vehicles">वाहन और यातायात</div></div>
+            <div class="card c19" onclick="openLesson('habits')"><div class="card-icon">🪥</div><div class="card-title" id="t-habits">अच्छी आदतें</div></div>
+            <div class="card c20" onclick="openLesson('quiz')"><div class="card-icon">🎮</div><div class="card-title" id="t-quiz">मजेदार क्विज़ और खेल</div></div>
+        </div>
+    </div>
+    <div id="lessonView">
+        <div class="top-bar">
+            <button class="back-btn" onclick="goHome()">⬅️ वापस / Back</button>
+            <div class="lesson-heading" id="lessonTitle">अध्याय</div>
+        </div>
+        <div class="speech-banner" id="lessonSpeech">🔊 किसी भी कार्ड पर दबाएं!</div>
+        <div id="lessonContent"></div>
+    </div>
+<script>
+let quizScore = 0;
+const uiText = {
+'hi-IN': {
+welcome: 'लिटिल किड्स लर्निंग वर्ल्ड में आपका स्वागत है!', subTitle: 'आओ खेल-खेल में सीखें!', prompt: 'अपनी भाषा चुनें:',
+vowels: 'स्वर (Vowels)', consonants: 'व्यंजन (Consonants)', numbers: 'गिनती 1 से 100', placevalue: 'इकाई, दहाई, सैकड़ा',
+tables: 'पहाड़े 1 से 10', vandana: 'प्रातः वंदना', stories: 'दादी-नानी की कहानियाँ', poems: 'बाल कविताएँ',
+relations: 'रिश्तेदारों के नाम', domestic: 'पालतू जानवर', wild: 'जंगली जानवर', birds: 'पक्षियों के नाम',
+fruits: 'फल और सब्जियाँ', colors: 'रंग और आकार', days: 'सप्ताह के दिन', months: 'महीनों के नाम',
+body: 'शरीर के अंग', vehicles: 'वाहन और यातायात', habits: 'अच्छी आदतें', quiz: 'मजेदार क्विज़ और खेल',
+fairyReady: '✨ परी रानी तैयार है! कहानी सुनने के लिए नीचे दबाएं ✨',
+fairyTelling: '🧚‍♀️ परी रानी कहानी सुना रही है...'
+},
+'en-IN': {
+welcome: 'Welcome to Little Kids Learning World!', subTitle: 'Let us learn with fun!', prompt: 'Select Language:',
+vowels: 'English Vowels (A-U)', consonants: 'English ABCD / Consonants', numbers: 'Numbers 1 to 100', placevalue: 'Ones, Tens, Hundreds',
+tables: 'Tables 1 to 10', vandana: 'Morning Prayer', stories: 'Moral Stories', poems: 'Kids Poems & Rhymes',
+relations: 'Family & Relations', domestic: 'Domestic Animals', wild: 'Wild Animals', birds: 'Birds Names',
+fruits: 'Fruits & Vegetables', colors: 'Colors & Shapes', days: 'Days of the Week', months: 'Months of the Year',
+body: 'Body Parts', vehicles: 'Vehicles & Transport', habits: 'Good Habits', quiz: 'Quiz & Learning Games',
+fairyReady: '✨ Little Fairy is ready! Tap a story below to listen ✨',
+fairyTelling: '🧚‍♀️ Little Fairy is telling the story...'
+},
+'gu-IN': {
+welcome: 'લિટલ કિડ્સ લર્નિંગ વર્લ્ડમાં તમારું સ્વાગત છે!', subTitle: 'ચાલો રમતા રમતા શીખીએ!', prompt: 'તમારી ભાષા પસંદ કરો:',
+vowels: 'સ્વર (Vowels)', consonants: 'વ્યંજન (કક્કો)', numbers: 'ગણતરી 1 થી 100', placevalue: 'એકમ, દશક, સો',
+tables: 'ઘડિયા 1 થી 10', vandana: 'પ્રાર્થના વંદના', stories: 'દાદીમાની વાર્તાઓ', poems: 'બાળ કવિતાઓ',
+relations: 'સંબંધોના નામ', domestic: 'પાલતુ પ્રાણીઓ', wild: 'જંગલી પ્રાણીઓ', birds: 'પક્ષીઓના નામ',
+fruits: 'ફળો અને શાકભાજી', colors: 'રંગો અને આકારો', days: 'અઠવાડિયાના દિવસો', months: 'મહિનાના નામ',
+body: 'શરીરના અંગો', vehicles: 'વાહનોના નામ', habits: 'સારી ટેવો', quiz: 'ક્વિઝ અને રમતો',
+fairyReady: '✨ પરી રાણી તૈયાર છે! વાર્તા સાંભળવા નીચે દબાવો ✨',
+fairyTelling: '🧚‍♀️ પરી રાણી વાર્તા સંભળાવી રહી છે...'
+},
+'bn-IN': {
+welcome: 'লিটল কিডস লার্নিং ওয়ার্ল্ডে স্বাগতম!', subTitle: 'এসো খেলার ছলে শিখি!', prompt: 'আপনার ভাষা নির্বাচন করুন:',
+vowels: 'স্বরবর্ণ (Vowels)', consonants: 'ব্যঞ্জনবর্ণ (Consonants)', numbers: 'সংখ্যা ১ থেকে ১০০', placevalue: 'একক, দশক, শতক',
+tables: 'নামতা ১ থেকে ১০', vandana: 'প্রাতঃ বন্দনা', stories: 'ছোটদের গল্প', poems: 'ছোটদের ছড়া ও কবিতা',
+relations: 'আত্মীয়স্বজনের নাম', domestic: 'গৃহপালিত পশু', wild: 'বন্য পশু', birds: 'পাখির নাম',
+fruits: 'ফল ও শাকসবজি', colors: 'রং ও আকৃতি', days: 'সপ্তাহের দিন', months: 'মাসের নাম',
+body: 'শরীরের অঙ্গ', vehicles: 'যানবাহন', habits: 'ভালো অভ্যাস', quiz: 'কুইজ ও মজার খেলা',
+fairyReady: '✨ পরী রানী তৈরি! গল্প শুনতে নিচে চাপ দিন ✨',
+fairyTelling: '🧚‍♀️ পরী রানী গল্প শোনাচ্ছে...'
+}
+};
+const vowelsData = {
+'hi-IN': [
+{l:'अ', e:'🍎', w:'अ से अनार'}, {l:'आ', e:'🥭', w:'आ से आम'}, {l:'इ', e:'🌿', w:'इ से इमली'}, {l:'ई', e:'🎋', w:'ई से ईख'},
+{l:'उ', e:'🦉', w:'उ से उल्लू'}, {l:'ऊ', e:'🧶', w:'ऊ से ऊन'}, {l:'ऋ', e:'🧘', w:'ऋ से ऋषि'}, {l:'ए', e:'🦶', w:'ए से एड़ी'},
+{l:'ऐ', e:'👓', w:'ऐ से ऐनक'}, {l:'ओ', e:'🥣', w:'ओ से ओखली'}, {l:'औ', e:'👩', w:'औ से औरत'}, {l:'अं', e:'🍇', w:'अं से अंगूर'}, {l:'अः', e:'✨', w:'अः खाली'}
+],
+'en-IN': [
+{l:'A', e:'🍎', w:'A for Apple'}, {l:'E', e:'🐘', w:'E for Elephant'}, {l:'I', e:'🍦', w:'I for Ice Cream'},
+{l:'O', e:'🍊', w:'O for Orange'}, {l:'U', e:'☂️', w:'U for Umbrella'}
+],
+'gu-IN': [
+{l:'અ', e:'🍍', w:'અ અનાનસનો અ'}, {l:'આ', e:'🚂', w:'આ આગગાડીનો આ'}, {l:'ઇ', e:'🧱', w:'ઇ ઈંટનો ઇ'}, {l:'ઈ', e:'🙏', w:'ઈ ઈશ્વરનો ઈ'},
+{l:'ઉ', e:'🐭', w:'ઉ ઉંદરનો ઉ'}, {l:'ઊ', e:'🧶', w:'ઊ ઊનનો ઊ'}, {l:'ઋ', e:'🧘', w:'ઋ ઋષિનો ઋ'}, {l:'એ', e:'1️⃣', w:'એ એકનો એ'},
+{l:'ઐ', e:'🐘', w:'ઐ ઐરાવતનો ઐ'}, {l:'ઓ', e:'🛏️', w:'ઓ ઓશીકાનો ઓ'}, {l:'ઔ', e:'💊', w:'ઔ ઔષધનો ઔ'}, {l:'અં', e:'🍇', w:'અં અંગૂઠાનો અં'}, {l:'અઃ', e:'🙏', w:'અઃ નમઃ'}
+],
+'bn-IN': [
+{l:'অ', e:'🐍', w:'অ তে অজগর'}, {l:'আ', e:'🥭', w:'আ তে আম'}, {l:'ই', e:'🐭', w:'ই তে ইঁদুর'}, {l:'ঈ', e:'🦅', w:'ঈ তে ঈগল'},
+{l:'উ', e:'🐪', w:'উ তে উট'}, {l:'ঊ', e:'🧶', w:'ঊ তে ঊন'}, {l:'ঋ', e:'🧘', w:'ঋ তে ঋষি'}, {l:'এ', e:'1️⃣', w:'এ তে একতারা'},
+{l:'ঐ', e:'🐘', w:'ঐ তে ঐরাবত'}, {l:'ও', e:'🌱', w:'ও তে ওল'}, {l:'ঔ', e:'💊', w:'ঔ তে ঔষধ'}
+]
+};
+const consonantsData = {
+'hi-IN': [
+{l:'क', e:'🕊️', w:'क से कबूतर'}, {l:'ख', e:'🐇', w:'ख से खरगोश'}, {l:'ग', e:'🪴', w:'ग से गमला'}, {l:'घ', e:'🏠', w:'घ से घर'}, {l:'ङ', e:'✨', w:'ङ खाली'},
+{l:'च', e:'🥄', w:'च से चम्मच'}, {l:'छ', e:'☂️', w:'छ से छतरी'}, {l:'ज', e:'🚢', w:'ज से जहाज'}, {l:'झ', e:'🚩', w:'झ से झंडा'}, {l:'ञ', e:'✨', w:'ञ खाली'},
+{l:'ट', e:'🍅', w:'ट से टमाटर'}, {l:'ठ', e:'🛒', w:'ठ से ठेला'}, {l:'ड', e:'🥁', w:'ड से डमरू'}, {l:'ढ', e:'🪘', w:'ढ से ढोलक'}, {l:'ण', e:'✨', w:'ण खाली'},
+{l:'त', e:'🍉', w:'त से तरबूज'}, {l:'थ', e:'🍼', w:'थ से थर्मस'}, {l:'द', e:'🖋️', w:'द से दवात'}, {l:'ध', e:'🏹', w:'ध से धनुष'}, {l:'न', e:'🚰', w:'न से नल'},
+{l:'प', e:'🪁', w:'प से पतंग'}, {l:'फ', e:'🍓', w:'फ से फल'}, {l:'ब', e:'🦆', w:'ब से बत्तख'}, {l:'भ', e:'🐻', w:'भ से भालू'}, {l:'म', e:'🐟', w:'म से मछली'},
+{l:'य', e:'🔥', w:'य से यज्ञ'}, {l:'र', e:'🛕', w:'र से रथ'}, {l:'ल', e:'🪀', w:'ल से लट्टू'}, {l:'व', e:'🌳', w:'व से वन'},
+{l:'श', e:'🦁', w:'श से शेर'}, {l:'ष', e:'⬡', w:'ष से षट्कोण'}, {l:'स', e:'🍎', w:'स से सेब'}, {l:'ह', e:'🐘', w:'ह से हाथी'},
+{l:'क्ष', e:'⚔️', w:'क्ष से क्षत्रिय'}, {l:'त्र', e:'🔱', w:'त्र से त्रिशूल'}, {l:'ज्ञ', e:'📖', w:'ज्ञ से ज्ञानी'}, {l:'श्र', e:'👷', w:'श्र से श्रमिक'},
+{l:'ड़', e:'🛣️', w:'ड़ से सड़क'}, {l:'ढ़', e:'📚', w:'ढ़ से पढ़ना'}
+],
+'en-IN': [
+{l:'A', e:'🍎', w:'A for Apple'}, {l:'B', e:'⚽', w:'B for Ball'}, {l:'C', e:'🐱', w:'C for Cat'}, {l:'D', e:'🐶', w:'D for Dog'},
+{l:'E', e:'🐘', w:'E for Elephant'}, {l:'F', e:'🐟', w:'F for Fish'}, {l:'G', e:'🍇', w:'G for Grapes'}, {l:'H', e:'🏠', w:'H for House'},
+{l:'I', e:'🍦', w:'I for Ice Cream'}, {l:'J', e:'🃏', w:'J for Joker'}, {l:'K', e:'🪁', w:'K for Kite'}, {l:'L', e:'🦁', w:'L for Lion'},
+{l:'M', e:'🐒', w:'M for Monkey'}, {l:'N', e:'🪺', w:'N for Nest'}, {l:'O', e:'🍊', w:'O for Orange'}, {l:'P', e:'🦜', w:'P for Parrot'},
+{l:'Q', e:'👑', w:'Q for Queen'}, {l:'R', e:'🐇', w:'R for Rabbit'}, {l:'S', e:'☀️', w:'S for Sun'}, {l:'T', e:'🐯', w:'T for Tiger'},
+{l:'U', e:'☂️', w:'U for Umbrella'}, {l:'V', e:'🚐', w:'V for Van'}, {l:'W', e:'⌚', w:'W for Watch'}, {l:'X', e:'🎄', w:'X for Xmas Tree'},
+{l:'Y', e:'⛵', w:'Y for Yacht'}, {l:'Z', e:'🦓', w:'Z for Zebra'}
+],
+'gu-IN': [
+{l:'ક', e:'🪷', w:'ક કમળનો ક'}, {l:'ખ', e:'🐇', w:'ખ ખલનો ખ'}, {l:'ગ', e:'🐄', w:'ગ ગાયનો ગ'}, {l:'ઘ', e:'🏠', w:'ઘ ઘરનો ઘ'}, {l:'ઙ', e:'✨', w:'ઙ ખાલી'},
+{l:'ચ', e:'🐦', w:'ચ ચકલીનો ચ'}, {l:'છ', e:'☂️', w:'છ છત્રીનો છ'}, {l:'જ', e:'🚢', w:'જ જહાજનો જ'}, {l:'ઝ', e:'🌳', w:'ઝ ઝાડનો ઝ'}, {l:'ઞ', e:'✨', w:'ઞ ખાલી'},
+{l:'ટ', e:'🍅', w:'ટ ટામેટાનો ટ'}, {l:'ઠ', e:'❄️', w:'ઠ ઠળિયાનો ઠ'}, {l:'ડ', e:'🥁', w:'ડ ડમરુનો ડ'}, {l:'ઢ', e:'🪘', w:'ઢ ઢોલનો ઢ'}, {l:'ણ', e:'🏹', w:'ણ ફેણનો ણ'},
+{l:'ત', e:'🗡️', w:'ત તલવારનો ત'}, {l:'થ', e:'🍽️', w:'થ થાળીનો થ'}, {l:'દ', e:'⚽', w:'દ દડાનો દ'}, {l:'ધ', e:'🚩', w:'ધ ધજાનો ધ'}, {l:'ન', e:'🚰', w:'ન નળનો ન'},
+{l:'પ', e:'🪁', w:'પ પતંગનો પ'}, {l:'ફ', e:'🍌', w:'ફ ફળનો ફ'}, {l:'બ', e:'🐐', w:'બ બકરીનો બ'}, {l:'ભ', e:'🐝', w:'ભ ભમરડાનો ભ'}, {l:'મ', e:'🐊', w:'મ મગરનો મ'},
+{l:'ય', e:'🧘', w:'ય યતીનો ય'}, {l:'ર', e:'🧸', w:'ર રમકડાનો ર'}, {l:'લ', e:'✍️', w:'લ લખોટીનો લ'}, {l:'વ', e:'🚢', w:'વ વહાણનો વ'},
+{l:'શ', e:'🎺', w:'શ શરણાઈનો શ'}, {l:'ષ', e:'⬡', w:'ષ ષટ્કોણનો ષ'}, {l:'સ', e:'🐇', w:'સ સસલાનો સ'}, {l:'હ', e:'🦌', w:'હ હરણનો હ'},
+{l:'ળ', e:'🚰', w:'ળ નળનો ળ'}, {l:'ક્ષ', e:'⚔️', w:'ક્ષ ક્ષત્રિયનો ક્ષ'}, {l:'જ્ઞ', e:'📖', w:'જ્ઞ જ્ઞાનીનો જ્ઞ'}
+],
+'bn-IN': [
+{l:'ক', e:'🍌', w:'ক তে কলা'}, {l:'খ', e:'🐇', w:'খ তে খরগোশ'}, {l:'গ', e:'🐄', w:'গ তে গরু'}, {l:'ঘ', e:'🐎', w:'ঘ তে ঘোড়া'}, {l:'ঙ', e:'🐸', w:'ঙ তে ব্যাঙ'},
+{l:'চ', e:'👓', w:'চ তে চশমা'}, {l:'ছ', e:'☂️', w:'ছ তে ছাতা'}, {l:'জ', e:'🚢', w:'জ তে জাহাজ'}, {l:'ঝ', e:'🧹', w:'ঝ তে ঝাঁটা'}, {l:'ঞ', e:'🐱', w:'ঞ তে মিঞ'},
+{l:'ট', e:'🍅', w:'ট তে টমেটো'}, {l:'ঠ', e:'🛒', w:'ঠ তে ঠেলাগাড়ি'}, {l:'ড', e:'🥥', w:'ড তে ডাব'}, {l:'ঢ', e:'🥁', w:'ঢ তে ঢাক'}, {l:'ণ', e:'🦌', w:'ণ তে হরিণ'},
+{l:'ত', e:'🍉', w:'ত তে তরমুজ'}, {l:'থ', e:'🍽️', w:'থ তে থালা'}, {l:'দ', e:'🖋️', w:'দ তে দোয়াত'}, {l:'ধ', e:'🏹', w:'ধ তে ধনুক'}, {l:'ন', e:'⛵', w:'ন তে নৌকা'},
+{l:'প', e:'🐦', w:'প তে পাখি'}, {l:'ফ', e:'🍎', w:'ফ তে ফল'}, {l:'ব', e:'🐯', w:'ব তে বাঘ'}, {l:'ভ', e:'🐻', w:'ভ তে ভাল্লুক'}, {l:'ম', e:'🐟', w:'ম তে মাছ'},
+{l:'য', e:'🧘', w:'য তে যাঁতা'}, {l:'র', e:'👑', w:'র তে রাজা'}, {l:'ল', e:'🌶️', w:'ল তে লঙ্কা'},
+{l:'শ', e:'🦁', w:'শ তে সিংহ'}, {l:'ষ', e:'🐂', w:'ষ তে ষাঁড়'}, {l:'স', e:'🍎', w:'স তে আপেল'}, {l:'হ', e:'🐘', w:'হ তে হাতি'},
+{l:'ড়', e:'🚗', w:'ড় তে গাড়ি'}, {l:'ঢ়', e:'🏔️', w:'ঢ় তে আষাঢ়'}, {l:'য়', e:'🪞', w:'য় তে আয়না'}, {l:'ৎ', e:'🎉', w:'ৎ তে উৎসব'},
+{l:'ং', e:'🦢', w:'ং তে হংস'}, {l:'ঃ', e:'😢', w:'ঃ তে দুঃখ'}, {l:'ঁ', e:'🌙', w:'ঁ তে চাঁদ'}
+]
+};
+const placeValueData = [
+{num:'0', hi:'शून्य (Zero - कुछ नहीं)', en:'Zero (0 - Nothing)', gu:'શૂન્ય (Zero)', bn:'শূন্য (Zero)'},
+{num:'1', hi:'इकाई (1 अंक - Ones)', en:'Ones (1 Digit)', gu:'એકમ (1 અંક)', bn:'একক (১ অঙ্ক)'},
+{num:'10', hi:'दहाई (1 पर एक शून्य - Tens)', en:'Tens (1 with one zero)', gu:'દશક (1 પર એક શૂન્ય)', bn:'দশক (১০)'},
+{num:'100', hi:'सैकड़ा (1 पर दो शून्य - Hundred)', en:'Hundred (1 with two zeros)', gu:'સો (1 પર બે શૂન્ય)', bn:'শতক (১০০)'},
+{num:'1,000', hi:'हजार (1 पर तीन शून्य - Thousand)', en:'Thousand (1 with three zeros)', gu:'હજાર (1 પર ત્રણ શૂન્ય)', bn:'হাজার (১,০০০)'},
+{num:'10,000', hi:'दस हजार (1 पर चार शून्य)', en:'Ten Thousand (4 zeros)', gu:'દસ હજાર (4 શૂન્ય)', bn:'অযুত / দশ হাজার'},
+{num:'1,00,000', hi:'लाख (1 पर पाँच शून्य - Lakh)', en:'One Lakh (5 zeros)', gu:'લાખ (5 શૂન્ય)', bn:'লক্ষ (১,০০,০০০)'},
+{num:'1,00,00,000', hi:'करोड़ (1 पर सात शून्य - Crore)', en:'One Crore (7 zeros)', gu:'કરોડ (7 શૂન્ય)', bn:'কোটি'}
+];
+const topicsData = {
+relations: [
+{e:'👨', hi:'पिताजी / पापा (Father)', en:'Father', gu:'પિતાજી / પપ્પા', bn:'বাবা'},
+{e:'👩', hi:'माताजी / मम्मी (Mother)', en:'Mother', gu:'માતાજી / મમ્મી', bn:'মা'},
+{e:'👴', hi:'दादाजी (Grandfather)', en:'Grandfather', gu:'દાદાજી', bn:'ঠাকুরদা'},
+{e:'👵', hi:'दादीजी (Grandmother)', en:'Grandmother', gu:'દાદીજી', bn:'ঠাকুরমা'},
+{e:'👦', hi:'भाई (Brother)', en:'Brother', gu:'ભાઈ', bn:'ভাই'},
+{e:'👧', hi:'बहन (Sister)', en:'Sister', gu:'બહેન', bn:'বোন'},
+{e:'🧔', hi:'चाचा / मामा (Uncle)', en:'Uncle', gu:'કાકા / મામા', bn:'কাকা / মামা'},
+{e:'🧕', hi:'चाची / मामी (Aunt)', en:'Aunt', gu:'કાકી / મામી', bn:'কাকিমা / মামিমা'}
+],
+domestic: [
+{e:'🐄', hi:'गाय (Cow)', en:'Cow', gu:'ગાય', bn:'গরু'},
+{e:'🐃', hi:'भैंस (Buffalo)', en:'Buffalo', gu:'ભેંસ', bn:'মহিষ'},
+{e:'🐐', hi:'बकरी (Goat)', en:'Goat', gu:'બકરી', bn:'ছাগল'},
+{e:'🐶', hi:'कुत्ता (Dog)', en:'Dog', gu:'કૂતરો', bn:'কুকুর'},
+{e:'🐱', hi:'बिल्ली (Cat)', en:'Cat', gu:'બિલાડી', bn:'বিড়াল'},
+{e:'🐎', hi:'घोड़ा (Horse)', en:'Horse', gu:'ઘોડો', bn:'ঘোড়া'},
+{e:'🐑', hi:'भेड़ (Sheep)', en:'Sheep', gu:'ઘેટું', bn:'ভেড়া'},
+{e:'🐪', hi:'ऊँट (Camel)', en:'Camel', gu:'ઊંટ', bn:'উট'}
+],
+wild: [
+{e:'🦁', hi:'शेर (Lion)', en:'Lion', gu:'સિંહ', bn:'সিংহ'},
+{e:'🐯', hi:'बाघ (Tiger)', en:'Tiger', gu:'વાઘ', bn:'বাঘ'},
+{e:'🐘', hi:'हाथी (Elephant)', en:'Elephant', gu:'હાથી', bn:'হাতি'},
+{e:'🐻', hi:'भालू (Bear)', en:'Bear', gu:'રીંછ', bn:'ভাল্লুক'},
+{e:'🐒', hi:'बंदर (Monkey)', en:'Monkey', gu:'વાંદરો', bn:'বানর'},
+{e:'🦌', hi:'हिरण (Deer)', en:'Deer', gu:'હરણ', bn:'হরিণ'},
+{e:'🦓', hi:'ज़ेबरा (Zebra)', en:'Zebra', gu:'ઝીબ્રા', bn:'জেব্রা'},
+{e:'🦊', hi:'लोमड़ी (Fox)', en:'Fox', gu:'શિયાળ', bn:'শিয়াল'}
+],
+birds: [
+{e:'🦚', hi:'मोर (Peacock)', en:'Peacock', gu:'મોર', bn:'ময়ূর'},
+{e:'🦜', hi:'तोता (Parrot)', en:'Parrot', gu:'પોપટ', bn:'টিয়া পাখি'},
+{e:'🕊️', hi:'कबूतर (Pigeon)', en:'Pigeon', gu:'કબૂતર', bn:'পায়রা'},
+{e:'🦆', hi:'बत्तख (Duck)', en:'Duck', gu:'બતક', bn:'হাঁস'},
+{e:'🦉', hi:'उल्लू (Owl)', en:'Owl', gu:'ઘુવડ', bn:'পেঁচা'},
+{e:'🦅', hi:'चील / बाज (Eagle)', en:'Eagle', gu:'ગરુડ', bn:'ঈગল'},
+{e:'🐓', hi:'मुर्गा (Rooster)', en:'Rooster', gu:'કૂકડો', bn:'মোরগ'},
+{e:'🐦', hi:'चिड़िया (Sparrow)', en:'Sparrow', gu:'ચકલી', bn:'চড়ুই'}
+],
+fruits: [
+{e:'🍎', hi:'सेब (Apple)', en:'Apple', gu:'સફરજન', bn:'আপেল'},
+{e:'🥭', hi:'आम (Mango)', en:'Mango', gu:'કેરી', bn:'আম'},
+{e:'🍌', hi:'केला (Banana)', en:'Banana', gu:'કેળું', bn:'কলা'},
+{e:'🍇', hi:'अंगूर (Grapes)', en:'Grapes', gu:'દ્રાક્ષ', bn:'আঙুর'},
+{e:'🍊', hi:'संतरा (Orange)', en:'Orange', gu:'સંતરું', bn:'কমলালেবু'},
+{e:'🍉', hi:'तरबूज (Watermelon)', en:'Watermelon', gu:'તરબૂચ', bn:'তরমুজ'},
+{e:'🍅', hi:'टमाटर (Tomato)', en:'Tomato', gu:'ટામેટું', bn:'টমেটো'},
+{e:'🥔', hi:'आलू (Potato)', en:'Potato', gu:'બટાકું', bn:'আলু'},
+{e:'🥕', hi:'गाजर (Carrot)', en:'Carrot', gu:'ગાજર', bn:'গাজর'},
+{e:'🍆', hi:'बैंगन (Brinjal)', en:'Brinjal', gu:'રીંગણ', bn:'বেগুন'}
+],
+colors: [
+{e:'🔴', hi:'लाल (Red)', en:'Red Color', gu:'લાલ', bn:'লাল'},
+{e:'🔵', hi:'नीला (Blue)', en:'Blue Color', gu:'વાદળી', bn:'নীল'},
+{e:'🟢', hi:'हरा (Green)', en:'Green Color', gu:'લીલો', bn:'সবুজ'},
+{e:'🟡', hi:'पीला (Yellow)', en:'Yellow Color', gu:'પીળો', bn:'হলুদ'},
+{e:'🟠', hi:'नारंगी (Orange)', en:'Orange Color', gu:'કેસરી', bn:'কমলা'},
+{e:'🟣', hi:'बैंगनी (Purple)', en:'Purple Color', gu:'જાંબલી', bn:'বেগুনি'},
+{e:'⭐', hi:'तारा (Star)', en:'Star Shape', gu:'તારો', bn:'তারা'},
+{e:'🔺', hi:'तिकोना (Triangle)', en:'Triangle Shape', gu:'ત્રિકોણ', bn:'ত্রিভুজ'},
+{e:'🟦', hi:'चौकोर (Square)', en:'Square Shape', gu:'ચોરસ', bn:'বর্গক্ষেত্র'},
+{e:'❤️', hi:'दिल (Heart)', en:'Heart Shape', gu:'હૃદય', bn:'হৃদয়'}
+],
+days: [
+{e:'☀️', hi:'रविवार (Sunday)', en:'Sunday', gu:'રવિવાર', bn:'রবিবার'},
+{e:'🌙', hi:'सोमवार (Monday)', en:'Monday', gu:'સોમવાર', bn:'সোমবার'},
+{e:'🚩', hi:'मंगलवार (Tuesday)', en:'Tuesday', gu:'મંગળવાર', bn:'মঙ্গলবার'},
+{e:'🌿', hi:'बुधवार (Wednesday)', en:'Wednesday', gu:'બુધવાર', bn:'বুধবার'},
+{e:'🌼', hi:'गुरुवार (Thursday)', en:'Thursday', gu:'ગુરુવાર', bn:'বৃহস্পতিবার'},
+{e:'✨', hi:'शुक्रवार (Friday)', en:'Friday', gu:'શુક્રવાર', bn:'শুক্রবার'},
+{e:'🪐', hi:'शनिवार (Saturday)', en:'Saturday', gu:'શનિવાર', bn:'শনিবার'}
+],
+months: [
+{e:'❄️', hi:'जनवरी (January)', en:'January', gu:'જાન્યુઆરી', bn:'জানুয়ারি'},
+{e:'🌸', hi:'फरवरी (February)', en:'February', gu:'ફેબ્રુઆરી', bn:'ফেব্রুয়ারি'},
+{e:'🎨', hi:'मार्च (March)', en:'March', gu:'માર્ચ', bn:'মার্চ'},
+{e:'🌻', hi:'अप्रैल (April)', en:'April', gu:'એપ્રિલ', bn:'এপ্রিল'},
+{e:'☀️', hi:'मई (May)', en:'May', gu:'મે', bn:'মে'},
+{e:'⛱️', hi:'जून (June)', en:'June', gu:'જૂન', bn:'জুন'},
+{e:'🌧️', hi:'जुलाई (July)', en:'July', gu:'જુલાઈ', bn:'জুলাই'},
+{e:'🇮🇳', hi:'अगस्त (August)', en:'August', gu:'ઓગસ્ટ', bn:'আগস্ট'},
+{e:'📚', hi:'सितंबर (September)', en:'September', gu:'સપ્ટેમ્બર', bn:'সেপ্টেম্বর'},
+{e:'🪔', hi:'अक्टूबर (October)', en:'October', gu:'ઓક્ટોબર', bn:'অক্টোબર'},
+{e:'🍂', hi:'नवंबर (November)', en:'November', gu:'નવેમ્બર', bn:'নভেম্বর'},
+{e:'🎄', hi:'दिसंबर (December)', en:'December', gu:'ડિસેમ્બર', bn:'ডিসেম্বর'}
+],
+body: [
+{e:'👀', hi:'आँख (Eye)', en:'Eye', gu:'આંખ', bn:'চোখ'},
+{e:'👃', hi:'नाक (Nose)', en:'Nose', gu:'નાક', bn:'নাক'},
+{e:'👂', hi:'कान (Ear)', en:'Ear', gu:'કાન', bn:'কান'},
+{e:'👄', hi:'मुँह (Mouth)', en:'Mouth', gu:'મોઢું', bn:'মুখ'},
+{e:'🦷', hi:'दाँत (Teeth)', en:'Teeth', gu:'દાંત', bn:'দাঁত'},
+{e:'✋', hi:'हाथ (Hand)', en:'Hand', gu:'હાથ', bn:'হাত'},
+{e:'🦶', hi:'पैर (Foot)', en:'Foot', gu:'પગ', bn:'পা'},
+{e:'🧠', hi:'दिमाग (Brain)', en:'Brain', gu:'મગજ', bn:'মস্তিষ্ক'}
+],
+vehicles: [
+{e:'🚗', hi:'कार (Car)', en:'Car', gu:'કાર', bn:'গাড়ি'},
+{e:'🚌', hi:'बस (Bus)', en:'Bus', gu:'બસ', bn:'বাস'},
+{e:'🚂', hi:'रेलगाड़ी (Train)', en:'Train', gu:'રેલગાડી', bn:'ট্রেন'},
+{e:'✈️', hi:'हवाई जहाज (Airplane)', en:'Airplane', gu:'વિમાન', bn:'উড়োজাহাজ'},
+{e:'🚲', hi:'साइकिल (Bicycle)', en:'Bicycle', gu:'સાઇકલ', bn:'সাইকেল'},
+{e:'🚢', hi:'पानी का जहाज (Ship)', en:'Ship', gu:'વહાણ', bn:'জাহাজ'},
+{e:'🚒', hi:'दमकल (Fire Engine)', en:'Fire Engine', gu:'ફાયર બ્રિગેડ', bn:'দমকল'},
+{e:'🚑', hi:'एम्बुलेंस (Ambulance)', en:'Ambulance', gu:'એમ્બ્યુલન્સ', bn:'অ্যাম্বুলেন্স'}
+],
+habits: [
+{e:'🌅', hi:'सुबह जल्दी उठना', en:'Wake up early', gu:'સવારે વહેલા ઉઠવું', bn:'সকালে তাড়াতাড়ি ওঠা'},
+{e:'🪥', hi:'रोज़ ब्रश करना', en:'Brush teeth daily', gu:'દરરોજ બ્રશ કરવું', bn:'প্রতিদিন দাঁত মাজা'},
+{e:'🧼', hi:'साबुन से हाथ धोना', en:'Wash hands with soap', gu:'સાબુથી હાથ ધોવા', bn:'সাবান দিয়ে হাত ধোয়া'},
+{e:'🙏', hi:'बड़ों का सम्मान करना', en:'Respect elders', gu:'વડીલોનું સન્માન કરવું', bn:'বড়দের সম্মান করা'},
+{e:'📖', hi:'मन लगाकर पढ़ना', en:'Study well', gu:'મન લગાવીને ભણવું', bn:'মন দিয়ে পড়াশোনা করা'},
+{e:'🗑️', hi:'कचरा कूड़ेदान में डालना', en:'Use dustbin', gu:'કચરો કચરાપેટીમાં નાખવો', bn:'ডাস্টবিনে ময়লা ফেলা'}
+]
+};
+const vandanaData = {
+'hi-IN': [
+{ title: '🙏 सुबह की प्रार्थना', text: 'हे ईश्वर! हमें अच्छी बुद्धि दो, माता-पिता और गुरुजनों का सम्मान करना सिखाओ, और सबका भला करने की शक्ति दो।' },
+{ title: '🌅 इतनी शक्ति हमें देना दाता', text: 'इतनी शक्ति हमें देना दाता, मन का विश्वास कमजोर हो ना। हम चलें नेक रास्ते पे हमसे, भूलकर भी कोई भूल हो ना।' },
+{ title: '🪷 त्वमेव माता च पिता त्वमेव', text: 'त्वमेव माता च पिता त्वमेव, त्वमेव बन्धुश्च सखा त्वमेव। त्वमेव विद्या द्रविणम् त्वमेव, त्वमेव सर्वम् मम देव देवा।' }
+],
+'en-IN': [
+{ title: '🙏 Morning Prayer', text: 'Thank you God for the world so sweet, Thank you God for the food we eat, Thank you God for the birds that sing, Thank you God for everything.' },
+{ title: '🌅 God Bless Me', text: 'Dear God, please bless my parents, teachers, and friends. Give me wisdom, kindness, and strength to do good things every day.' }
+],
+'gu-IN': [
+{ title: '🙏 સવારની પ્રાર્થના', text: 'હે ઈશ્વર! અમને સારી બુદ્ધિ આપો, માતા-પિતા અને ગુરુજનોનું સન્માન કરતા શીખવો, અને સૌનું ભલું કરવાની શક્તિ આપો.' },
+{ title: '🌅 અસત્યો માંહેથી પ્રભુ', text: 'અસત્યો માંહેથી પ્રભુ! પરમ સત્યે તું લઈ જા, ઊંડા અંધારેથી પ્રભુ! પરમ તેજે તું લઈ જા.' },
+{ title: '🪷 ત્વમેવ માતા ચ પિતા ત્વમેવ', text: 'ત્વમેવ માતા ચ પિતા ત્વમેવ, ત્વમેવ બન્ધુશ્ચ સખા ત્વમેવ. ત્વમેવ વિદ્યા દ્રવિણમ્ ત્વમેવ, ત્વમેવ સર્વમ્ મમ દેવ દેવા.' }
+],
+'bn-IN': [
+{ title: '🙏 সকালের প্রার্থনা', text: 'হে ঈশ্বর! আমাদের ভালো বুদ্ধি দাও, বাবা-মা ও গুরুজনদের সম্মান করতে শেখাও এবং সবার ভালো করার শক্তি দাও।' },
+{ title: '🌅 আনন্দলোকে মঙ্গলালোকে', text: 'আনন্দলোকে মঙ্গলালোকে বিরাজ সত্যসুন্দর। মহিমা তব উদ্ভাসিত মহাগগনমাঝে।' }
+]
+};
+const storiesData = {
+'hi-IN': [
+{ title: '🐦 प्यासा कौवा', text: 'एक बार एक कौवा बहुत प्यासा था। उसे एक घड़ा दिखा जिसमें पानी बहुत नीचे था। कौवे ने पास पड़े छोटे-छोटे कंकड़ घड़े में डाले। पानी ऊपर आ गया और कौवे ने पानी पीकर अपनी प्यास बुझाई। शिक्षा: जहाँ चाह वहाँ राह।' },
+{ title: '🐢 कछुआ और खरगोश', text: 'खरगोश को अपनी तेज चाल पर घमंड था। उसने कछुए के साथ दौड़ लगाई। रास्ते में खरगोश सो गया, लेकिन कछुआ लगातार चलता रहा और दौड़ जीत गया। शिक्षा: लगातार मेहनत करने वाले की हमेशा जीत होती है।' },
+{ title: '🦁 शेर और चूहा', text: 'एक छोटे चूहे ने जाल में फंसे शेर के जाल को अपने तेज दाँतों से काटकर उसे आजाद कर दिया। शेर ने चूहे को धन्यवाद दिया। शिक्षा: कभी किसी को छोटा नहीं समझना चाहिए।' }
+],
+'en-IN': [
+{ title: '🐦 The Thirsty Crow', text: 'Once a crow was very thirsty. He saw a pot with very little water. He dropped small pebbles into the pot. The water rose up, and the crow drank it happily. Moral: Where there is a will, there is a way.' },
+{ title: '🐢 The Hare and the Tortoise', text: 'A proud hare challenged a slow tortoise to a race. The hare slept on the way, while the tortoise kept walking steadily and won the race. Moral: Slow and steady wins the race.' },
+{ title: '🦁 The Lion and the Mouse', text: 'A tiny mouse chewed through a hunter net and saved a mighty lion. The lion thanked the little mouse. Moral: Never underestimate anyone.' }
+],
+'gu-IN': [
+{ title: '🐦 તરસ્યો કાગડો', text: 'એકવાર એક કાગડો ખૂબ તરસ્યો હતો. તેને એક ઘડો દેખાયો જેમાં પાણી ખૂબ નીચે હતું. કાગડાએ નાના કાંકરા ઘડામાં નાખ્યા. પાણી ઉપર આવ્યું અને કાગડાએ પાણી પીને તરસ છીપાવી. બોધ: મન હોય તો માળવે જવાય.' },
+{ title: '🐢 કાચબો અને સસલું', text: 'સસલાને પોતાની ઝડપી ચાલ પર અભિમાન હતું. તેણે કાચબા સાથે દોડ લગાવી. રસ્તામાં સસલું સૂઈ ગયું, પણ કાચબો ધીમે-ધીમે ચાલતો રહ્યો અને દોડ જીતી ગયો. બોધ: સતત મહેનત કરનારની હંમેશા જીત થાય છે.' },
+{ title: '🦁 સિંહ અને ઉંદર', text: 'એક નાના ઉંદરે જાળમાં ફસાયેલા સિંહની જાળ પોતાના તીક્ષ્ણ દાંત વડે કાપીને તેને આઝાદ કર્યો. સિંહે ઉંદરનો આભાર માન્યો. બોધ: ક્યારેય કોઈને નાનું ન સમજવું જોઈએ.' }
+],
+'bn-IN': [
+{ title: '🐦 তৃষ্ণার্ত কাক', text: 'একবার একটি কাক খুব তৃষ্ণার্ত ছিল। সে একটি কলসি দেখল যাতে খুব অল্প জল ছিল। কাকটি ছোট ছোট নুড়ি কলসিতে ফেলল। জল উপরে উঠে এল এবং কাকটি জল পান করে তৃষ্ণা মেটাল। নীতিশিক্ষা: ইচ্ছা থাকলে উপায় হয়।' },
+{ title: '🐢 কচ্ছপ ও খরগোশ', text: 'খরগোশের নিজের গতির ওপর খুব অহংকার ছিল। সে কচ্ছপের সাথে দৌড় প্রতিযোগিতা করল। পথে খরগোশ ঘুমিয়ে পড়ল, কিন্তু কচ্ছপ ধীরে ধীরে হেঁটে দৌড় জিতে গেল। নীতিশিক্ষা: ধীর ও স্থির ব্যক্তিই জয়ী হয়।' },
+{ title: '🦁 সিংহ ও ইঁদুর', text: 'একটি ছোট্ট ইঁদুর জালে আটকা পড়া সিংহের জাল নিজের ধারালো দাঁত দিয়ে কেটে তাকে মুক্ত করল। সিংহ ইঁদুরকে ধন্যবাদ জানাল। নীতিশিক্ষা: কাউকে কখনো ছোট ভাবা উচিত নয়।' }
+]
+};
+const poemsData = {
+'hi-IN': [
+{ title: '🐟 मछली जल की रानी है', text: 'मछली जल की रानी है, जीवन उसका पानी है। हाथ लगाओ तो डर जाएगी, बाहर निकालो तो मर जाएगी।' },
+{ title: '🌙 चंदा मामा दूर के', text: 'चंदा मामा दूर के, पुए पकाएं बूर के। आप खाएं थाली में, मुन्ने को दें प्याली में।' },
+{ title: '🚂 छुक-छुक रेलगाड़ी', text: 'छुक-छुक करती आती रेल, देखो कैसा सुंदर खेल। इंजन आगे चलता जाए, पीछे डिब्बे दौड़े आएं।' }
+],
+'en-IN': [
+{ title: '⭐ Twinkle Twinkle Little Star', text: 'Twinkle, twinkle, little star, How I wonder what you are! Up above the world so high, Like a diamond in the sky.' },
+{ title: '🐑 Baa Baa Black Sheep', text: 'Baa, baa, black sheep, have you any wool? Yes sir, yes sir, three bags full!' },
+{ title: '🌈 Rain Rain Go Away', text: 'Rain, rain, go away, Come again another day, Little Johnny wants to play, Rain, rain, go away.' }
+],
+'gu-IN': [
+{ title: '🐟 માછલી પાણીની રાણી છે', text: 'માછલી પાણીની રાણી છે, જીવન તેનું પાણી છે. હાથ લગાવો તો ડરી જશે, બહાર કાઢો તો મરી જશે.' },
+{ title: '🌙 ચાંદામામા', text: 'ચાંદામામા ચાંદામામા લાપસી લાવ્યા, અડધી ખાધી અડધી રાખી, ઉંદરભાઈ ખાઈ ગયા!' },
+{ title: '🌧️ આવ રે વરસાદ', text: 'આવ રે વરસાદ, ઘેબરિયો પરસાદ, ઊની ઊની રોટલી ને કારેલાનું શાક.' }
+],
+'bn-IN': [
+{ title: '🌙 আয় আয় চাঁদমামা', text: 'আয় আয় চাঁদমামা টিপ দিয়ে যা, চাঁদের কপালে চাঁদ টিপ দিয়ে যা।' },
+{ title: '🐦 আতা গাছে তোতা পাখি', text: 'আতা গাছে তোতা পাখি, ডালিম গাছে মৌ। এত ডাকি তবু কথা, কও না কেন বউ।' },
+{ title: '🌧️ বৃষ্টি পড়ে টাপুর টুপুর', text: 'বৃষ্টি পড়ে টাপুর টুপুর নদে এল বান, শিব ঠাকুরের বিয়ে হল তিন কন্যে দান।' }
+]
+};let currentLang = 'hi-IN';
+function getLangKey() {
+if (currentLang === 'en-IN') return 'en';
+if (currentLang === 'gu-IN') return 'gu';
+if (currentLang === 'bn-IN') return 'bn';
+return 'hi';
+}
+function setLanguage(langCode, btnElement) {
+currentLang = langCode;
+document.querySelectorAll('.lang-btn').forEach(function(btn) { btn.classList.remove('active'); });
+btnElement.classList.add('active');
+const t = uiText[langCode];
+document.getElementById('subTitle').innerText = t.subTitle;
+document.getElementById('langPrompt').innerText = t.prompt;
+const keys = ['vowels','consonants','numbers','placevalue','tables','vandana','stories','poems','relations','domestic','wild','birds','fruits','colors','days','months','body','vehicles','habits','quiz'];
+for (let i = 0; i < keys.length; i++) {
+let el = document.getElementById('t-' + keys[i]);
+if (el) el.innerText = t[keys[i]];
+}
+speakText(t.welcome, langCode, 'homeSpeech');
+}
+function speakWelcome() {
+speakText(uiText[currentLang].welcome, currentLang, 'homeSpeech');
+}
+function goHome() {
+document.getElementById('lessonView').style.display = 'none';
+document.getElementById('homeView').style.display = 'block';
+if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+function openLesson(type) {
+document.getElementById('homeView').style.display = 'none';
+document.getElementById('lessonView').style.display = 'block';
+window.scrollTo(0, 0);
+const lk = getLangKey();
+document.getElementById('lessonTitle').innerText = uiText[currentLang][type];
+if (type === 'vowels') renderAlpha(vowelsData[currentLang], currentLang);
+else if (type === 'consonants') renderAlpha(consonantsData[currentLang], currentLang);
+else if (type === 'numbers') renderNumbers();
+else if (type === 'placevalue') renderPlaceValue(lk);
+else if (type === 'tables') renderTables();
+else if (type === 'vandana') renderStories(vandanaData[currentLang], currentLang, false);
+else if (type === 'stories') renderStories(storiesData[currentLang], currentLang, true);
+else if (type === 'poems') renderStories(poemsData[currentLang], currentLang, false);
+else if (type === 'quiz') { quizScore = 0; renderQuiz(); }
+else if (topicsData[type]) renderTopic(topicsData[type], lk);
+}
+function renderAlpha(list, lang) {
+let container = document.getElementById('lessonContent');
+container.innerHTML = '';
+let grid = document.createElement('div');
+grid.className = 'items-grid';
+for (let i = 0; i < list.length; i++) {
+let item = list[i];
+let box = document.createElement('div');
+box.className = 'item-box';
+box.innerHTML = '' + item.l + '' + item.e + '' + item.w + '';
+box.onclick = function() { speakText(item.w, lang, 'lessonSpeech'); };
+grid.appendChild(box);
+}
+container.appendChild(grid);
+speakText(list[0].w, lang, 'lessonSpeech');
+}
+function renderTopic(list, lk) {
+let container = document.getElementById('lessonContent');
+container.innerHTML = '';
+let grid = document.createElement('div');
+grid.className = 'items-grid';
+for (let i = 0; i < list.length; i++) {
+let item = list[i];
+let label = item[lk];
+let clean = label.split('(')[0].trim();
+let box = document.createElement('div');
+box.className = 'item-box';
+box.innerHTML = '' + item.e + '' + label + '';
+box.onclick = function() { speakText(clean, currentLang, 'lessonSpeech'); };
+grid.appendChild(box);
+}
+container.appendChild(grid);
+speakText(list[0][lk].split('(')[0].trim(), currentLang, 'lessonSpeech');
+}
+function renderPlaceValue(lk) {
+let container = document.getElementById('lessonContent');
+container.innerHTML = '';
+let grid = document.createElement('div');
+grid.className = 'items-grid story-grid';
+for (let i = 0; i < placeValueData.length; i++) {
+let item = placeValueData[i];
+let label = item[lk];
+let box = document.createElement('div');
+box.className = 'item-box';
+box.innerHTML = '' + item.num + '' + label + '';
+box.onclick = function() { speakText(label.split('(')[0].trim(), currentLang, 'lessonSpeech'); };
+grid.appendChild(box);
+}
+container.appendChild(grid);
+speakText(placeValueData[0][lk].split('(')[0].trim(), currentLang, 'lessonSpeech');
+}
+function renderNumbers() {
+let container = document.getElementById('lessonContent');
+container.innerHTML = '';
+let grid = document.createElement('div');
+grid.className = 'items-grid num-grid';
+for (let n = 1; n <= 100; n++) {
+let box = document.createElement('div');
+box.className = 'item-box num-box';
+box.innerHTML = '' + n + '';
+box.onclick = function() { speakText(String(n), currentLang, 'lessonSpeech'); };
+grid.appendChild(box);
+}
+container.appendChild(grid);
+speakText('1', currentLang, 'lessonSpeech');
+}
+function renderTables() {
+  let container = document.getElementById('lessonContent');
+  container.innerHTML = '';
+  let grid = document.createElement('div');
+  grid.className = 'items-grid';
+
+  const hiNums = ['', 'एक', 'दो', 'तीन', 'चार', 'पाँच', 'छह', 'सात', 'आठ', 'नौ', 'दस',
+    'ग्यारह', 'बारह', 'तेरह', 'चौदह', 'पंद्रह', 'सोलह', 'सत्रह', 'अठारह', 'उन्नीस', 'बीस',
+    'इक्कीस', 'बाईस', 'तेईस', 'चौबीस', 'पच्चीस', 'छब्बीस', 'सत्ताईस', 'अट्ठाईस', 'उनतीस', 'तीस',
+    'इकतीस', 'बत्तीस', 'तैंतीस', 'चौंतीस', 'पैंतीस', 'छत्तीस', 'सैंतीस', 'अड़तीस', 'उनतालीस', 'चालीस',
+    'इकतालीस', 'बयालीस', 'तैंतालीस', 'चौवालीस', 'पैंतालीस', 'छियालीस', 'सैंतालीस', 'अड़तालीस', 'उनचास', 'पचास',
+    'इक्यावन', 'बावन', 'तिरेपन', 'चौवन', 'पचपन', 'छप्पन', 'सत्तावन', 'अट्ठावन', 'उनसठ', 'साठ',
+    'इकसठ', 'बासठ', 'तिरेसठ', 'चौंसठ', 'पैंसठ', 'छियासठ', 'सड़सठ', 'अड़सठ', 'उनहत्तर', 'सत्तर',
+    'इकहत्तर', 'बहत्तर', 'तिहत्तर', 'चौहत्तर', 'पचहत्तर', 'छिहत्तर', 'सतहत्तर', 'अठहत्तर', 'उनासी', 'अस्सी',
+    'इक्यासी', 'बयासी', 'तिरासी', 'चौरासी', 'पचासी', 'छियासी', 'सत्तासी', 'अट्ठासी', 'नवासी', 'नब्बे',
+    'इक्यानवे', 'बानवे', 'तिरानवे', 'चौरानवे', 'पचानवे', 'छियानवे', 'सत्तानवे', 'अट्ठानवे', 'निन्यानवे', 'सौ'];
+  const hiMult = ['', 'एकम', 'दूनी', 'तिया', 'चौके', 'पंचे', 'छक्के', 'सत्ते', 'अट्ठे', 'नवां', 'धाम'];
+
+  const lk = getLangKey();
+  const titlePrefix = (lk === 'hi') ? 'पहाड़ा ' : (lk === 'gu') ? 'ઘડિયો ' : (lk === 'bn') ? 'নামতা ' : 'Table of ';
+  const promptMsg = (lk === 'hi') ? 'सुनने के लिए किसी भी पहाड़े पर दबाएं' :
+                    (lk === 'gu') ? 'સાંભળવા માટે કોઈપણ ઘડિયા પર દબાવો' :
+                    (lk === 'bn') ? 'শুনতে যেকোনো নামতায় চাপুন' : 'Tap any table to listen';
+
+  for (let t = 1; t <= 10; t++) {
+    let box = document.createElement('div');
+    box.className = 'item-box';
+    box.style.textAlign = 'left';
+    box.style.padding = '12px';
+    box.style.lineHeight = '1.6';
+
+    let lines = '<div style="font-weight:bold; color:#d35400; margin-bottom:6px; border-bottom:1px dashed #ccc; padding-bottom:4px;">' + titlePrefix + t + '</div>';
+    let fullSpeech = '';
+
+    for (let m = 1; m <= 10; m++) {
+      let ans = t * m;
+      lines += '<div>' + t + ' × ' + m + ' = <b>' + ans + '</b></div>';
+      if (lk === 'hi') {
+        fullSpeech += hiNums[t] + ' ' + hiMult[m] + ' ' + hiNums[ans] + ', ';
+      } else {
+        fullSpeech += t + ' times ' + m + ' is ' + ans + '. ';
+      }
+    }
+
+    box.innerHTML = lines;
+    let speakLang = (lk === 'hi') ? 'hi-IN' : 'en-IN';
+    box.onclick = function() { speakText(fullSpeech, speakLang, 'lessonSpeech'); };
+    grid.appendChild(box);
+  }
+  container.appendChild(grid);
+  speakText(promptMsg, currentLang, 'lessonSpeech');
+}
+function renderStories(list, lang, showFairy) {
+let container = document.getElementById('lessonContent');
+container.innerHTML = '';
+if (showFairy) {
+let stage = document.createElement('div');
+stage.className = 'fairy-stage';
+stage.innerHTML = '🧚‍♀️' + uiText[lang].fairyReady + '';
+container.appendChild(stage);
+}
+let grid = document.createElement('div');
+grid.className = 'items-grid story-grid';
+for (let i = 0; i < list.length; i++) {
+let item = list[i];
+let card = document.createElement('div');
+card.className = 'story-card';
+let tDiv = document.createElement('div');
+tDiv.className = 'story-title';
+tDiv.innerText = item.title + ' 🔊';
+card.appendChild(tDiv);
+let pDiv = document.createElement('div');
+pDiv.className = 'story-text';
+pDiv.innerText = item.text;
+card.appendChild(pDiv);
+card.onclick = function() {
+if (showFairy) {
+let doll = document.getElementById('fairyDoll');
+let lbl = document.getElementById('fairyLabel');
+if (doll) doll.classList.add('talking');
+if (lbl) lbl.innerText = uiText[lang].fairyTelling;
+}
+speakText(item.text, lang, 'lessonSpeech', showFairy);
+};
+grid.appendChild(card);
+}
+container.appendChild(grid);
+speakText(list[0].title, lang, 'lessonSpeech', false);
+}
+function renderQuiz() {
+const lk = getLangKey();
+const pool = topicsData.domestic.concat(topicsData.wild, topicsData.fruits, topicsData.birds);
+const target = pool[Math.floor(Math.random() * pool.length)];
+const targetName = target[lk].split('(')[0].trim();
+let options = [target];
+while (options.length < 4) {
+let rand = pool[Math.floor(Math.random() * pool.length)];
+if (options.indexOf(rand) === -1) options.push(rand);
+}
+options.sort(function() { return Math.random() - 0.5; });
+let qTitle = (lk === 'hi') ? 'पहचानो: ' + targetName + ' कहाँ है?' :
+(lk === 'gu') ? 'ઓળખો: ' + targetName + ' ક્યાં છે?' :
+(lk === 'bn') ? 'চেনো: ' + targetName + ' কোথায়?' :
+'Find: Where is ' + targetName + '?';
+let container = document.getElementById('lessonContent');
+container.innerHTML = '';
+let card = document.createElement('div');
+card.className = 'quiz-card';
+let scoreDiv = document.createElement('div');
+scoreDiv.className = 'quiz-score';
+scoreDiv.innerText = '⭐ Score: ' + quizScore;
+card.appendChild(scoreDiv);
+let qDiv = document.createElement('div');
+qDiv.className = 'quiz-q';
+qDiv.innerText = '🔊 ' + qTitle;
+qDiv.onclick = function() { speakText(targetName, currentLang, 'lessonSpeech'); };
+card.appendChild(qDiv);
+let optGrid = document.createElement('div');
+optGrid.className = 'quiz-options';
+for (let i = 0; i < options.length; i++) {
+let opt = options[i];
+let optName = opt[lk].split('(')[0].trim();
+let isRight = (opt.e === target.e);
+let btn = document.createElement('div');
+btn.className = 'quiz-opt';
+btn.innerText = opt.e;
+let lbl = document.createElement('div');
+lbl.className = 'quiz-opt-text';
+lbl.innerText = optName;
+btn.appendChild(lbl);
+btn.onclick = function() { checkQuizAnswer(isRight, optName); };
+optGrid.appendChild(btn);
+}
+card.appendChild(optGrid);
+container.appendChild(card);
+speakText(targetName, currentLang, 'lessonSpeech');
+}
+function checkQuizAnswer(isCorrect, clickedName) {
+const lk = getLangKey();
+if (isCorrect) {
+quizScore += 10;
+let bravo = (lk === 'hi') ? 'शाबाश! बिल्कुल सही जवाब!' :
+(lk === 'gu') ? 'શાબાશ! એકદમ સાચો જવાબ!' :
+(lk === 'bn') ? 'সাবাস! একদম সঠিক উত্তর!' : 'Great Job! Correct Answer!';
+speakText(bravo, currentLang, 'lessonSpeech');
+setTimeout(renderQuiz, 1400);
+} else {
+let tryAgain = (lk === 'hi') ? 'यह ' + clickedName + ' है, फिर से कोशिश करें!' :
+(lk === 'gu') ? 'આ ' + clickedName + ' છે, ફરી પ્રયત્ન કરો!' :
+(lk === 'bn') ? 'এটি ' + clickedName + ', আবার চেষ্টা করো!' : 'That is ' + clickedName + ', try again!';
+speakText(tryAgain, currentLang, 'lessonSpeech');
+}
+}
+function speakText(text, lang, bannerId, isFairyStory) {
+let banner = document.getElementById(bannerId || 'lessonSpeech');
+if (banner) banner.innerText = '🔊 ' + text;
+if ('speechSynthesis' in window) {
+try {
+window.speechSynthesis.cancel();
+const utterance = new SpeechSynthesisUtterance(text);
+utterance.lang = lang;
+utterance.rate = 0.85;
+utterance.pitch = 1.15;
+utterance.onend = function() {
+if (isFairyStory) {
+let doll = document.getElementById('fairyDoll');
+let lbl = document.getElementById('fairyLabel');
+if (doll) doll.classList.remove('talking');
+if (lbl) lbl.innerText = uiText[lang].fairyReady;
+}
+};
+window.speechSynthesis.speak(utterance);
+} catch (e) {}
+}
+}
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
+
+            
