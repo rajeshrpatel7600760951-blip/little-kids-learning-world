@@ -1,8 +1,8 @@
 [{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "io.github.rajeshrpatel7600760951_blip.littlekids",
-    "sha256_cert_fingerprints": ["C8:2F:3C:F5:40:1D:F7:83:15:4A:BD:0E:D4:60:62:98:15:44:F4:D9:54:C3:5F:98:E5:B9:4C:67:43:84:07:42"]
-  }
-}]
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.rajeshrpatel7600760951_blip.twa",
+        "sha256_cert_fingerprints": ["AB:D7:C2:A6:82:60:39:AF:C6:9C:50:D0:D2:5C:B4:02:2A:C0:90:C4:CA:13:46:79:24:03:46:F6:4B:B2:38:5B"]
+      }
+    }]
