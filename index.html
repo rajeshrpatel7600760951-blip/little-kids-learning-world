@@ -24,7 +24,7 @@
         .card-title { font-size: 0.96rem; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); line-height: 1.25; }
         .c-robot { background: linear-gradient(135deg, #6A1B9A, #EC407A); grid-column: span 2; min-height: 105px; flex-direction: row; gap: 14px; border: 4px solid #FFD54F; padding: 10px 14px; }
         .home-robot-pic { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; object-position: center top; border: 3px solid #FFD54F; background: #FFF8E1; flex-shrink: 0; }
-                .c1 { background: #E53935; } .c2 { background: #FB8C00; } .c3 { background: #43A047; } .c4 { background: #00897B; }
+        .c1 { background: #E53935; } .c2 { background: #FB8C00; } .c3 { background: #43A047; } .c4 { background: #00897B; }
         .c5 { background: #1E88E5; } .c6 { background: #5E35B1; } .c7 { background: #D81B60; } .c8 { background: #8E24AA; }
         .c9 { background: #00ACC1; } .c10 { background: #F4511E; } .c11 { background: #3949AB; } .c12 { background: #7CB342; }
         .c13 { background: #039BE5; } .c14 { background: #C0CA33; color: #222; } .c15 { background: #6D4C41; } .c16 { background: #546E7A; }
@@ -75,7 +75,6 @@
         .robot-input { flex: 1; padding: 10px 12px; border-radius: 16px; border: 2px solid #8E24AA; font-size: 0.95rem; }
         .robot-ask-btn { background: #8E24AA; color: #FFF; border: none; border-radius: 16px; padding: 10px 16px; font-weight: bold; cursor: pointer; }
         .robot-story-box { background: #FFF; border-radius: 18px; padding: 14px; margin-top: 12px; border: 2px solid #CE93D8; text-align: left; font-size: 1rem; line-height: 1.6; color: #222; max-height: 260px; overflow-y: auto; }
-
         .quiz-card { background: #FFF; border-radius: 22px; padding: 18px; text-align: center; border: 4px solid #FF9800; }
         .quiz-q { font-size: 1.25rem; font-weight: bold; color: #01579B; margin-bottom: 14px; }
         .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -126,7 +125,7 @@
             <div class="card c20" onclick="openLesson('quiz')"><div class="card-icon">🎮</div><div class="card-title" id="t-quiz">मजेदार क्विज़ और खेल</div></div>
         </div>
     </div>
-        <div id="lessonView">
+    <div id="lessonView">
         <div class="top-bar">
             <button class="back-btn" onclick="goHome()">⬅️ वापस / Back</button>
             <div class="lesson-heading" id="lessonTitle">अध्याय</div>
@@ -140,7 +139,6 @@
         let currentLang = 'hi-IN';
         let screenWakeLock = null;
 
-        // कहानी या पाठ चलते समय मोबाइल की स्क्रीन बंद न होने देने का कोड
         async function keepScreenAwake() {
             try {
                 if ('wakeLock' in navigator && !screenWakeLock) {
@@ -163,7 +161,6 @@
             }
         });
 
-        // आपकी छिपी हुई OpenRouter AI चाबी (Base64 में सुरक्षित)
         const HIDDEN_KEY_B64 = "c2stb3ItdjEtNzU2YmQ5YjgwNzBhZDVlZTE0MGY2Y2ZiYmY1ZjU0ZWRkMmYxNzM4MjM1OTc0OGViY2Q3ZWFiNzk0YWE3N2M3Mw==";
 
         function getGeminiKey() {
@@ -209,8 +206,7 @@
             if (wrap) wrap.classList.remove('speaking');
             releaseScreenWake();
         }
-
-        function openLesson(type) {
+                function openLesson(type) {
             document.getElementById('homeView').style.display = 'none';
             document.getElementById('lessonView').style.display = 'block';
             window.scrollTo(0, 0);
@@ -264,7 +260,8 @@
             container.appendChild(grid);
             speakText(list[0][lk].split('(')[0].trim(), currentLang, 'lessonSpeech');
         }
-                function renderPlaceValue(lk) {
+
+        function renderPlaceValue(lk) {
             let container = document.getElementById('lessonContent');
             container.innerHTML = '';
             let grid = document.createElement('div');
@@ -303,7 +300,7 @@
                 'ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस',
                 'इक्कीस','बाईस','तेईस','चौबीस','पच्चीस','छब्बीस','सत्ताईस','अट्ठाईस','उनतीस','तीस',
                 'इकतीस','बत्तीस','तैंतीस','चौंतीस','पैंतीस','छत्तीस','सैंतीस','अड़तीस','उनतालीस','चालीस',
-                'इकतालीस','बयालीस','तैंतीस','चौवालीस','पैंतालीस','छियालीस','सैंतालीस','अड़तालीस','उनचास','पचास',
+                'इकतालीस','बयालीस','तैंतालीस','चौवालीस','पैंतालीस','छियालीस','सैंतालीस','अड़तालीस','उनचास','पचास',
                 'इक्यावन','बावन','तिरेपन','चौवन','पचपन','छप्पन','सत्तावन','अट्ठावन','उनसठ','साठ',
                 'इकसठ','बासठ','तिरेसठ','चौंसठ','पैंसठ','छियासठ','सड़सठ','अड़सठ','उनहत्तर','सत्तर',
                 'इकहत्तर','बहत्तर','तिहत्तर','चौहत्तर','पचहत्तर','छिहत्तर','सतहत्तर','अठहत्तर','उनासी','अस्सी',
@@ -387,8 +384,87 @@
             container.appendChild(grid);
             speakText(list[0].title, lang, 'lessonSpeech', false);
         }
+                const robotUI = {
+            'hi-IN': {
+                greet: '🌸 नमस्ते बच्चों! मैं हूँ आपकी रोबोट दीदी 🌸',
+                mic: '🎤 बोलकर पूछें',
+                stop: '⏹️ चुप करें',
+                ph: 'यहाँ लिखें (जैसे: कहानी या पहेली बताओ)',
+                ask: 'सुनें ▶️',
+                intro: 'प्यारे बच्चों! आप ऊपर माइक दबाकर कहानी, कविता या पहेली पूछ सकते हैं, या नीचे दी गई कहानियों पर दबाकर सुन सकते हैं।',
+                more: '... (पूरी कहानी सुनने के लिए दबाएं)',
+                welcome: 'नमस्ते प्यारे बच्चों! मैं हूँ आपकी रोबोट दीदी। आज आप कौन-सी कहानी, कविता या पहेली सुनना चाहते हैं?',
+                noMic: 'आपके फोन के ब्राउज़र में माइक सपोर्ट नहीं है, कृपया नीचे बॉक्स में लिखकर पूछें।',
+                listening: '🎤 बोलिए... रोबोट दीदी सुन रही है!',
+                retry: '🔊 आवाज़ साफ नहीं आई, फिर से दबाकर बोलें!',
+                thinking: '✨ रोबोट दीदी आपके लिए जवाब सोच रही है...',
+                wait: '✨ कृपया 2 सेकंड रुकें...',
+                speaking: '🤖 रोबोट दीदी बोल रही है...',
+                done: '✨ पूरा हुआ! कुछ और सुनने के लिए फिर से पूछें।',
+                defaultQ: 'बच्चों के लिए एक प्यारी शिक्षाप्रद कहानी सुनाओ',
+                aiPrompt: 'तुम छोटे भारतीय बच्चों की प्यारी "रोबोट दीदी" हो। बच्चा जो भी पूछे—चाहे कहानी, कविता, पहेली बुझाना या सामान्य ज्ञान का सवाल—उसका बच्चों की सरल, मीठी हिंदी में मजेदार जवाब दो। कहानी पूछे तो 3 मिनट की लंबी कहानी सुनाओ, और पहेली पूछे तो पहेली पूछकर थोड़ा रुककर उसका उत्तर भी बताओ। कोई कठिन या डरावनी बात न लिखो।'
+            },
+            'en-IN': {
+                greet: '🌸 Hello Kids! I am your Robot Didi 🌸',
+                mic: '🎤 Ask by Voice',
+                stop: '⏹️ Stop',
+                ph: 'Type here (e.g., Tell a story or riddle)',
+                ask: 'Listen ▶️',
+                intro: 'Dear kids! Tap the mic button above to ask for a story, poem, or riddle, or tap any story below to listen.',
+                more: '... (Tap to listen to the full story)',
+                welcome: 'Hello dear kids! I am your Robot Didi. Which lovely story, poem, or riddle would you like to hear today?',
+                noMic: 'Voice mic is not supported in this browser, please type your question in the box below.',
+                listening: '🎤 Speak now... Robot Didi is listening!',
+                retry: '🔊 Could not hear clearly, please tap and speak again!',
+                thinking: '✨ Robot Didi is thinking of a fun reply...',
+                wait: '✨ Please wait 2 seconds...',
+                speaking: '🤖 Robot Didi is speaking...',
+                done: '✨ Done! Ask again to hear something new.',
+                defaultQ: 'Tell a sweet moral story for young kids in simple English',
+                aiPrompt: 'You are "Robot Didi", a sweet teacher for young Indian kids. Answer whatever the child asks—whether a story, poem, riddle, or general knowledge question—in very simple, joyful English. If asked for a story, tell a 3-minute story; if asked for a riddle, ask the riddle and then share the answer. Avoid difficult words or scary content.'
+            },
+            'gu-IN': {
+                greet: '🌸 નમસ્તે બાળકો! હું છું તમારી રોબોટ દીદી 🌸',
+                mic: '🎤 બોલીને પૂછો',
+                stop: '⏹️ ચૂપ કરો',
+                ph: 'અહીં લખો (જેમ કે: વાર્તા કે ઉખાણું કહો)',
+                ask: 'સાંભળો ▶️',
+                intro: 'પ્યારા બાળકો! તમે ઉપર માઈક દબાવીને વાર્તા, કવિતા કે ઉખાણું પૂછી શકો છો, અથવા નીચેની વાર્તાઓ પર દબાવીને સાંભળી શકો છો.',
+                more: '... (પૂરી વાર્તા સાંભળવા માટે દબાવો)',
+                welcome: 'નમસ્તે પ્યારા બાળકો! હું છું તમારી રોબોટ દીદી. આજે તમે કઈ પ્યારી વાર્તા, કવિતા કે ઉખાણું સાંભળવા માંગો છો?',
+                noMic: 'તમારા ફોનના બ્રાઉઝરમાં માઈક સપોર્ટ નથી, કૃપા કરીને નીચે બોક્સમાં લખીને પૂછો.',
+                listening: '🎤 બોલો... રોબોટ દીદી સાંભળી રહી છે!',
+                retry: '🔊 અવાજ સ્પષ્ટ સંભળાયો નહીં, ફરીથી દબાવીને બોલો!',
+                thinking: '✨ રોબોટ દીદી તમારા માટે જવાબ વિચારી રહી છે...',
+                wait: '✨ કૃપા કરીને 2 સેકન્ડ રાહ જુઓ...',
+                speaking: '🤖 રોબોટ દીદી બોલી રહી છે...',
+                done: '✨ પૂરું થયું! બીજું કંઈ સાંભળવા ફરી પૂછો.',
+                defaultQ: 'બાળકો માટે સરળ ગુજરાતીમાં એક સુંદર બોધપાઠ વાળી વાર્તા કહો',
+                aiPrompt: 'તમે નાના ભારતીય બાળકોના પ્યારા "રોબોટ દીદી" છો. બાળક જે પણ પૂછે—વાર્તા, કવિતા, ઉખાણું કે સામાન્ય જ્ઞાનનો સવાલ—તેનો સરળ અને મીઠી ગુજરાતીમાં મજેદાર જવાબ આપો. વાર્તા પૂછે તો 3 મિનિટની વાર્તા કહો અને ઉખાણું પૂછે તો ઉખાણું પૂછીને તેનો જવાબ પણ જણાવો.'
+            },
+            'bn-IN': {
+                greet: '🌸 নমস্কার ছোট্ট বন্ধুরা! আমি তোমাদের রোবট দিদি 🌸',
+                mic: '🎤 বলে জিজ্ঞাসা করো',
+                stop: '⏹️ থামাও',
+                ph: 'এখানে লেখো (যেমন: গল্প বা ধাঁধা বলো)',
+                ask: 'শোনো ▶️',
+                intro: 'প্রিয় বন্ধুরা! তোমরা উপরের মাইক টিপে গল্প, ছড়া বা ধাঁধা জিজ্ঞাসা করতে পারো, অথবা নিচের গল্পগুলোতে চাপ দিয়ে শুনতে পারো।',
+                more: '... (পুরো গল্প শুনতে চাপ দাও)',
+                welcome: 'নমস্কার প্রিয় বন্ধুরা! আমি তোমাদের রোবট দিদি। আজ তোমরা কোন মিষ্টি গল্প, ছড়া বা ধাঁধা শুনতে চাও?',
+                noMic: 'তোমার ফোনের ব্রাউজারে মাইক কাজ করছে না, দয়া করে নিচের বক্সে লিখে জিজ্ঞাসা করো।',
+                listening: '🎤 বলো... রোবট দিদি শুনছে!',
+                retry: '🔊 কথা স্পষ্ট শোনা যায়নি, আবার টিপে বলো!',
+                thinking: '✨ রোবট দিদি তোমার জন্য উত্তর ভাবছে...',
+                wait: '✨ দয়া করে ২ সেকেন্ড অপেক্ষা করো...',
+                speaking: '🤖 রোবট দিদি বলছে...',
+                done: '✨ শেষ হলো! নতুন কিছু শুনতে আবার জিজ্ঞাসা করো।',
+                defaultQ: 'ছোট শিশুদের জন্য সহজ বাংলায় একটি সুন্দর শিক্ষামূলক গল্প বলো',
+                aiPrompt: 'তুমি ছোট ভারতীয় শিশুদের প্রিয় "রোবট দিদি"। শিশু যা জিজ্ঞাসা করবে—গল্প, ছড়া, ধাঁধা বা সাধারণ জ্ঞান—তার সহজ ও মিষ্টি বাংলায় মজার উত্তর দাও। গল্প চাইলে ৩ মিনিটের গল্প বলো আর ধাঁধা চাইলে ধাঁধা জিজ্ঞাসা করে তার উত্তরও বলে দাও।'
+            }
+        };
 
         function renderRobotDidi() {
+            const rt = robotUI[currentLang] || robotUI['hi-IN'];
             let container = document.getElementById('lessonContent');
             container.innerHTML = `
                 <div class="robot-stage">
@@ -397,91 +473,78 @@
                         <div class="robot-blink-bar"></div>
                         <div class="robot-mouth-glow"></div>
                     </div>
-                    <div style="font-weight:bold; color:#6A1B9A; font-size:1.05rem;">🌸 नमस्ते बच्चों! मैं हूँ आपकी रोबोट दीदी 🌸</div>
+                    <div style="font-weight:bold; color:#6A1B9A; font-size:1.05rem;">${rt.greet}</div>
                     <div class="robot-controls">
-                        <button class="mic-btn" onclick="startVoiceAsk()">🎤 बोलकर पूछें</button>
-                        <button class="stop-btn" onclick="stopSpeaking()">⏹️ चुप करें</button>
+                        <button class="mic-btn" onclick="startVoiceAsk()">${rt.mic}</button>
+                        <button class="stop-btn" onclick="stopSpeaking()">${rt.stop}</button>
                     </div>
                     <div class="robot-input-row">
-                        <input type="text" id="robotPromptInput" class="robot-input" placeholder="यहाँ लिखें (जैसे: हनुमान जी की कहानी सुनाओ)">
-                        <button class="robot-ask-btn" onclick="askRobotDidi()">सुनें ▶️</button>
+                        <input type="text" id="robotPromptInput" class="robot-input" placeholder="${rt.ph}">
+                        <button class="robot-ask-btn" onclick="askRobotDidi()">${rt.ask}</button>
                     </div>
-                    <div class="robot-story-box" id="robotOutputBox">
-                        प्यारे बच्चों! आप ऊपर माइक दबाकर बोल सकते हैं या नीचे दी गई लंबी पौराणिक कथाओं पर क्लिक करके मुझसे कहानी सुन सकते हैं।
-                    </div>
+                    <div class="robot-story-box" id="robotOutputBox">${rt.intro}</div>
                 </div>
                 <div class="items-grid story-grid" id="robotPresetGrid"></div>
             `;
             let presetGrid = document.getElementById('robotPresetGrid');
-            robotStoriesData.forEach(function(st) {
+            let storyList = Array.isArray(robotStoriesData) ? robotStoriesData : (robotStoriesData[currentLang] || robotStoriesData['hi-IN'] || []);
+            storyList.forEach(function(st) {
                 let card = document.createElement('div');
                 card.className = 'story-card';
-                card.innerHTML = '<div class="story-title">' + st.title + ' 🔊</div><div class="story-text">' + st.text.substring(0, 110) + '... (पूरी कहानी सुनने के लिए दबाएं)</div>';
+                card.innerHTML = '<div class="story-title">' + st.title + ' 🔊</div><div class="story-text">' + st.text.substring(0, 110) + rt.more + '</div>';
                 card.onclick = function() {
                     document.getElementById('robotOutputBox').innerText = st.text;
                     speakAsRobot(st.text);
                 };
                 presetGrid.appendChild(card);
             });
-            speakAsRobot('नमस्ते प्यारे बच्चों! मैं हूँ आपकी रोबोट दीदी। आज आप कौन-सी प्यारी कहानी या कविता सुनना चाहते हैं?');
+            speakAsRobot(rt.welcome);
         }
 
         function startVoiceAsk() {
+            const rt = robotUI[currentLang] || robotUI['hi-IN'];
             const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (!SpeechRec) {
-                alert('आपके फोन के ब्राउज़र में माइक सपोर्ट नहीं है, कृपया नीचे बॉक्स में लिखकर पूछें।');
-                return;
-            }
+            if (!SpeechRec) { alert(rt.noMic); return; }
             stopSpeaking();
             const rec = new SpeechRec();
-            rec.lang = 'hi-IN';
-            document.getElementById('lessonSpeech').innerText = '🎤 बोलिए... रोबोट दीदी सुन रही है!';
+            rec.lang = currentLang;
+            document.getElementById('lessonSpeech').innerText = rt.listening;
             rec.onresult = function(event) {
-                const spoken = event.results[0][0].transcript;
-                document.getElementById('robotPromptInput').value = spoken;
+                document.getElementById('robotPromptInput').value = event.results[0][0].transcript;
                 askRobotDidi();
             };
-            rec.onerror = function() {
-                document.getElementById('lessonSpeech').innerText = '🔊 आवाज़ साफ नहीं आई, फिर से दबाकर बोलें!';
-            };
+            rec.onerror = function() { document.getElementById('lessonSpeech').innerText = rt.retry; };
             rec.start();
         }
 
         async function askRobotDidi() {
+            const rt = robotUI[currentLang] || robotUI['hi-IN'];
             keepScreenAwake();
             let inputEl = document.getElementById('robotPromptInput');
             let outBox = document.getElementById('robotOutputBox');
-            let query = (inputEl && inputEl.value.trim()) ? inputEl.value.trim() : 'बच्चों के लिए एक प्यारी पौराणिक शिक्षाप्रद कहानी सुनाओ';
+            let query = (inputEl && inputEl.value.trim()) ? inputEl.value.trim() : rt.defaultQ;
             let apiKey = getGeminiKey();
+            let storyList = Array.isArray(robotStoriesData) ? robotStoriesData : (robotStoriesData[currentLang] || robotStoriesData['hi-IN'] || []);
 
             if (!apiKey) {
-                let randomStory = robotStoriesData[Math.floor(Math.random() * robotStoriesData.length)];
+                let randomStory = storyList[Math.floor(Math.random() * storyList.length)];
                 outBox.innerText = randomStory.text;
                 speakAsRobot(randomStory.text);
                 return;
             }
 
-            outBox.innerText = '✨ रोबोट दीदी आपके लिए नई कहानी सोच रही है...';
-            document.getElementById('lessonSpeech').innerText = '✨ कृपया 2 सेकंड रुकें...';
+            outBox.innerText = rt.thinking;
+            document.getElementById('lessonSpeech').innerText = rt.wait;
 
             try {
-                const res = await fetch('https://openrouter.ai'+ '/api/v1/chat/completions', {
+                const res = await fetch('https://openrouter.ai' + '/api/v1/chat/completions', {
                     method: 'POST',
-                    headers: {
-                        'Authorization': 'Bearer ' + apiKey,
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         model: 'openrouter/free',
                         messages: [
-                            {
-                                role: 'system',
-                                content: 'तुम छोटे भारतीय बच्चों की प्यारी "रोबोट दीदी" हो। बच्चों के लिए सरल, मीठी, ज्ञानवर्धक और नैतिक शिक्षा वाली 3 से 4 मिनट की लंबी हिंदी कहानी या कविता सुनाओ। कोई कठिन शब्द या डरावनी बात न लिखो।'
-                            },
-                            {
-                                role: 'user',
-                                content: query
-                            }
+                            { role: 'system', content: rt.aiPrompt },
+                            { role: 'user', content: query }
                         ]
                     })
                 });
@@ -490,17 +553,18 @@
                 outBox.innerText = reply;
                 speakAsRobot(reply);
             } catch (err) {
-                let fallback = robotStoriesData[Math.floor(Math.random() * robotStoriesData.length)];
+                let fallback = storyList[Math.floor(Math.random() * storyList.length)];
                 outBox.innerText = fallback.text;
                 speakAsRobot(fallback.text);
             }
         }
 
         function speakAsRobot(fullText) {
+            const rt = robotUI[currentLang] || robotUI['hi-IN'];
             stopSpeaking();
             keepScreenAwake();
             let banner = document.getElementById('lessonSpeech');
-            if (banner) banner.innerText = '🤖 रोबोट दीदी कहानी सुना रही है...';
+            if (banner) banner.innerText = rt.speaking;
             let wrap = document.getElementById('robotAvatarWrap');
             if (wrap) wrap.classList.add('speaking');
 
@@ -510,19 +574,16 @@
                 function speakNext() {
                     if (idx >= sentences.length) {
                         if (wrap) wrap.classList.remove('speaking');
-                        if (banner) banner.innerText = '✨ कहानी पूरी हुई! दूसरी कहानी सुनने के लिए दबाएं।';
+                        if (banner) banner.innerText = rt.done;
                         releaseScreenWake();
                         return;
                     }
                     let utt = new SpeechSynthesisUtterance(sentences[idx].trim());
-                    utt.lang = 'hi-IN';
+                    utt.lang = currentLang;
                     utt.rate = 0.88;
                     utt.pitch = 1.25;
                     utt.onend = function() { idx++; speakNext(); };
-                    utt.onerror = function() {
-                        if (wrap) wrap.classList.remove('speaking');
-                        releaseScreenWake();
-                    };
+                    utt.onerror = function() { if (wrap) wrap.classList.remove('speaking'); releaseScreenWake(); };
                     window.speechSynthesis.speak(utt);
                 }
                 speakNext();
