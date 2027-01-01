@@ -22,8 +22,9 @@
         .card:active { transform: scale(0.94); }
         .card-icon { font-size: 2.6rem; margin-bottom: 6px; }
         .card-title { font-size: 0.96rem; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); line-height: 1.25; }
-        .c-robot { background: linear-gradient(135deg, #6A1B9A, #EC407A); grid-column: span 2; min-height: 100px; flex-direction: row; gap: 14px; border: 4px solid #FFD54F; }
-        .c1 { background: #E53935; } .c2 { background: #FB8C00; } .c3 { background: #43A047; } .c4 { background: #00897B; }
+        .c-robot { background: linear-gradient(135deg, #6A1B9A, #EC407A); grid-column: span 2; min-height: 105px; flex-direction: row; gap: 14px; border: 4px solid #FFD54F; padding: 10px 14px; }
+        .home-robot-pic { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; object-position: center top; border: 3px solid #FFD54F; background: #FFF8E1; flex-shrink: 0; }
+                .c1 { background: #E53935; } .c2 { background: #FB8C00; } .c3 { background: #43A047; } .c4 { background: #00897B; }
         .c5 { background: #1E88E5; } .c6 { background: #5E35B1; } .c7 { background: #D81B60; } .c8 { background: #8E24AA; }
         .c9 { background: #00ACC1; } .c10 { background: #F4511E; } .c11 { background: #3949AB; } .c12 { background: #7CB342; }
         .c13 { background: #039BE5; } .c14 { background: #C0CA33; color: #222; } .c15 { background: #6D4C41; } .c16 { background: #546E7A; }
@@ -61,9 +62,8 @@
         .robot-avatar-wrap { position: relative; width: 200px; height: 240px; margin: 0 auto 10px; border-radius: 22px; overflow: hidden; border: 4px solid #FFF; box-shadow: 0 4px 12px rgba(0,0,0,0.2); background: #FFF8E1; }
         .robot-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 0.25s; }
         .robot-avatar-wrap.speaking .robot-img { animation: robotHeadBob 0.45s ease-in-out infinite alternate; }
-                .robot-blink-bar { position: absolute; top: 36.5%; left: 39.5%; width: 25%; height: 11px; background: rgba(235, 244, 255, 0.88); border-radius: 8px; opacity: 0; pointer-events: none; animation: robotBlink 4s infinite; }
+        .robot-blink-bar { position: absolute; top: 36.5%; left: 39.5%; width: 25%; height: 11px; background: rgba(235, 244, 255, 0.88); border-radius: 8px; opacity: 0; pointer-events: none; animation: robotBlink 4s infinite; }
         .robot-mouth-glow { position: absolute; top: 46.5%; left: 49.5%; width: 14px; height: 7px; background: rgba(255, 105, 135, 0.75); border-radius: 50%; opacity: 0; pointer-events: none; }
-        
         .robot-avatar-wrap.speaking .robot-mouth-glow { animation: mouthMove 0.24s infinite alternate; }
         @keyframes robotHeadBob { 0% { transform: scale(1.01) rotate(-0.8deg); } 100% { transform: scale(1.03) rotate(0.8deg); } }
         @keyframes robotBlink { 0%, 93%, 100% { opacity: 0; transform: scaleY(0.1); } 96%, 98% { opacity: 1; transform: scaleY(1); } }
@@ -101,7 +101,7 @@
         </div>
         <div class="speech-banner" id="homeSpeech">🔊 किसी भी कार्ड को दबाएं और सीखें!</div>
         <div class="menu-grid">
-            <div class="card c-robot" onclick="openLesson('robot')"><div class="card-icon">🤖</div><div class="card-title" id="t-robot">🤖 रोबोट दीदी (कहानी और ज्ञान)</div></div>
+            <div class="card c-robot" onclick="openLesson('robot')"><img src="robot-didi.png" alt="Robot Didi" class="home-robot-pic" onerror="this.src='icon.png'"><div class="card-title" id="t-robot">🤖 रोबोट दीदी (कहानी और ज्ञान)</div></div>
             <div class="card c1" onclick="openLesson('vowels')"><div class="card-icon">🅰️</div><div class="card-title" id="t-vowels">स्वर (Vowels)</div></div>
             <div class="card c2" onclick="openLesson('consonants')"><div class="card-icon">🔤</div><div class="card-title" id="t-consonants">व्यंजन (Consonants)</div></div>
             <div class="card c3" onclick="openLesson('numbers')"><div class="card-icon">🔢</div><div class="card-title" id="t-numbers">गिनती 1 से 100</div></div>
@@ -126,7 +126,7 @@
             <div class="card c20" onclick="openLesson('quiz')"><div class="card-icon">🎮</div><div class="card-title" id="t-quiz">मजेदार क्विज़ और खेल</div></div>
         </div>
     </div>
-    <div id="lessonView">
+        <div id="lessonView">
         <div class="top-bar">
             <button class="back-btn" onclick="goHome()">⬅️ वापस / Back</button>
             <div class="lesson-heading" id="lessonTitle">अध्याय</div>
@@ -135,9 +135,33 @@
         <div id="lessonContent"></div>
     </div>
     <script src="kidsdata.js"></script>
-        <script>
+    <script>
         let quizScore = 0;
         let currentLang = 'hi-IN';
+        let screenWakeLock = null;
+
+        // कहानी या पाठ चलते समय मोबाइल की स्क्रीन बंद न होने देने का कोड
+        async function keepScreenAwake() {
+            try {
+                if ('wakeLock' in navigator && !screenWakeLock) {
+                    screenWakeLock = await navigator.wakeLock.request('screen');
+                    screenWakeLock.addEventListener('release', function() { screenWakeLock = null; });
+                }
+            } catch (e) {}
+        }
+
+        function releaseScreenWake() {
+            if (screenWakeLock) {
+                try { screenWakeLock.release(); } catch (e) {}
+                screenWakeLock = null;
+            }
+        }
+
+        document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'visible' && 'speechSynthesis' in window && window.speechSynthesis.speaking) {
+                keepScreenAwake();
+            }
+        });
 
         // आपकी छिपी हुई OpenRouter AI चाबी (Base64 में सुरक्षित)
         const HIDDEN_KEY_B64 = "c2stb3ItdjEtNzU2YmQ5YjgwNzBhZDVlZTE0MGY2Y2ZiYmY1ZjU0ZWRkMmYxNzM4MjM1OTc0OGViY2Q3ZWFiNzk0YWE3N2M3Mw==";
@@ -183,6 +207,7 @@
             if ('speechSynthesis' in window) window.speechSynthesis.cancel();
             let wrap = document.getElementById('robotAvatarWrap');
             if (wrap) wrap.classList.remove('speaking');
+            releaseScreenWake();
         }
 
         function openLesson(type) {
@@ -239,8 +264,7 @@
             container.appendChild(grid);
             speakText(list[0][lk].split('(')[0].trim(), currentLang, 'lessonSpeech');
         }
-
-        function renderPlaceValue(lk) {
+                function renderPlaceValue(lk) {
             let container = document.getElementById('lessonContent');
             container.innerHTML = '';
             let grid = document.createElement('div');
@@ -279,7 +303,7 @@
                 'ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस',
                 'इक्कीस','बाईस','तेईस','चौबीस','पच्चीस','छब्बीस','सत्ताईस','अट्ठाईस','उनतीस','तीस',
                 'इकतीस','बत्तीस','तैंतीस','चौंतीस','पैंतीस','छत्तीस','सैंतीस','अड़तीस','उनतालीस','चालीस',
-                'इकतालीस','बयालीस','तैंतालीस','चौवालीस','पैंतालीस','छियालीस','सैंतालीस','अड़तालीस','उनचास','पचास',
+                'इकतालीस','बयालीस','तैंतीस','चौवालीस','पैंतालीस','छियालीस','सैंतालीस','अड़तालीस','उनचास','पचास',
                 'इक्यावन','बावन','तिरेपन','चौवन','पचपन','छप्पन','सत्तावन','अट्ठावन','उनसठ','साठ',
                 'इकसठ','बासठ','तिरेसठ','चौंसठ','पैंसठ','छियासठ','सड़सठ','अड़सठ','उनहत्तर','सत्तर',
                 'इकहत्तर','बहत्तर','तिहत्तर','चौहत्तर','पचहत्तर','छिहत्तर','सतहत्तर','अठहत्तर','उनासी','अस्सी',
@@ -424,6 +448,7 @@
         }
 
         async function askRobotDidi() {
+            keepScreenAwake();
             let inputEl = document.getElementById('robotPromptInput');
             let outBox = document.getElementById('robotOutputBox');
             let query = (inputEl && inputEl.value.trim()) ? inputEl.value.trim() : 'बच्चों के लिए एक प्यारी पौराणिक शिक्षाप्रद कहानी सुनाओ';
@@ -440,20 +465,19 @@
             document.getElementById('lessonSpeech').innerText = '✨ कृपया 2 सेकंड रुकें...';
 
             try {
-                                        const res = await fetch('https://openrouter.ai' + '/api/v1/chat/completions', {
-                method: 'POST',
-                headers: {
-                    'Authorization': 'Bearer ' + apiKey,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    model: 'openrouter/free',
-                    messages: [
-                        {
-                            role: 'system',
-                            content: 'तुम छोटे भारतीय बच्चों की प्यारी "रोबोट दीदी" हो। बच्चों के लिए सरल, मीठी, ज्ञानवर्धक और नैतिक शिक्षा वाली 3 से 4 मिनट की लंबी हिंदी कहानी या कविता सुनाओ। कोई कठिन शब्द या डरावनी बात न लिखो।'
-                        },
-                        
+                const res = await fetch('https://openrouter.ai'+ '/api/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + apiKey,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        model: 'openrouter/free',
+                        messages: [
+                            {
+                                role: 'system',
+                                content: 'तुम छोटे भारतीय बच्चों की प्यारी "रोबोट दीदी" हो। बच्चों के लिए सरल, मीठी, ज्ञानवर्धक और नैतिक शिक्षा वाली 3 से 4 मिनट की लंबी हिंदी कहानी या कविता सुनाओ। कोई कठिन शब्द या डरावनी बात न लिखो।'
+                            },
                             {
                                 role: 'user',
                                 content: query
@@ -474,6 +498,7 @@
 
         function speakAsRobot(fullText) {
             stopSpeaking();
+            keepScreenAwake();
             let banner = document.getElementById('lessonSpeech');
             if (banner) banner.innerText = '🤖 रोबोट दीदी कहानी सुना रही है...';
             let wrap = document.getElementById('robotAvatarWrap');
@@ -486,6 +511,7 @@
                     if (idx >= sentences.length) {
                         if (wrap) wrap.classList.remove('speaking');
                         if (banner) banner.innerText = '✨ कहानी पूरी हुई! दूसरी कहानी सुनने के लिए दबाएं।';
+                        releaseScreenWake();
                         return;
                     }
                     let utt = new SpeechSynthesisUtterance(sentences[idx].trim());
@@ -493,7 +519,10 @@
                     utt.rate = 0.88;
                     utt.pitch = 1.25;
                     utt.onend = function() { idx++; speakNext(); };
-                    utt.onerror = function() { if (wrap) wrap.classList.remove('speaking'); };
+                    utt.onerror = function() {
+                        if (wrap) wrap.classList.remove('speaking');
+                        releaseScreenWake();
+                    };
                     window.speechSynthesis.speak(utt);
                 }
                 speakNext();
@@ -510,7 +539,7 @@
                 let rand = pool[Math.floor(Math.random() * pool.length)];
                 if (options.indexOf(rand) === -1) options.push(rand);
             }
-                        options.sort(function() { return Math.random() - 0.5; });
+            options.sort(function() { return Math.random() - 0.5; });
             let qTitle = (lk === 'hi') ? 'पहचानो: ' + targetName + ' कहाँ है?' :
                          (lk === 'gu') ? 'ઓળખો: ' + targetName + ' ક્યાં છે?' :
                          (lk === 'bn') ? 'চেনো: ' + targetName + ' কোথায়?' :
@@ -556,6 +585,7 @@
 
         function speakText(text, lang, bannerId, isFairyStory) {
             stopSpeaking();
+            keepScreenAwake();
             let banner = document.getElementById(bannerId || 'lessonSpeech');
             if (banner) banner.innerText = '🔊 ' + text;
             if ('speechSynthesis' in window) {
@@ -571,9 +601,11 @@
                             if (doll) doll.classList.remove('talking');
                             if (lbl) lbl.innerText = uiText[lang].fairyReady;
                         }
+                        releaseScreenWake();
                     };
+                    utterance.onerror = function() { releaseScreenWake(); };
                     window.speechSynthesis.speak(utterance);
-                } catch (e) {}
+                } catch (e) { releaseScreenWake(); }
             }
         }
 
